@@ -21,6 +21,8 @@
       --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
       --danger: #fca5a5;
       --danger-bg: rgba(239, 68, 68, 0.12);
+      --ok: #86efac;
+      --ok-bg: rgba(34, 197, 94, 0.12);
       --radius: 16px;
     }
 
@@ -38,6 +40,8 @@
       --shadow: 0 10px 28px rgba(16, 24, 40, 0.08);
       --danger: #b91c1c;
       --danger-bg: rgba(220, 38, 38, 0.08);
+      --ok: #15803d;
+      --ok-bg: rgba(22, 163, 74, 0.1);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -52,6 +56,95 @@
     }
 
     .hidden { display: none !important; }
+
+    /* Smart Welcome / Launch View */
+    .welcome-shell {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px 16px;
+    }
+    .welcome-card {
+      width: 100%;
+      max-width: 460px;
+      background: linear-gradient(165deg, var(--surface-2), var(--surface));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.28s ease;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .welcome-title {
+      margin: 0 0 8px;
+      font-size: 1.45rem;
+      letter-spacing: -0.02em;
+    }
+    .welcome-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.05rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.76rem; color: var(--muted); margin-top: 2px; }
+    .smart-tip {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+    .welcome-actions {
+      display: grid;
+      gap: 8px;
+    }
+    .welcome-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .welcome-foot {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .welcome-foot label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
 
     /* Auth Screen */
     .auth-shell {
@@ -132,6 +225,7 @@
       padding: 6px 10px; border-radius: 999px;
       white-space: nowrap;
     }
+    .status-ok { color: var(--ok); background: var(--ok-bg); }
 
     .wrap { max-width: 880px; margin: 0 auto; padding: 16px; }
     .card {
@@ -262,6 +356,8 @@
     }
     .item-title { font-size: 0.94rem; font-weight: 600; }
     .item-meta { font-size: 0.8rem; color: var(--muted); }
+    .item-actions { margin-top: auto; display: flex; gap: 6px; }
+    .item-actions .danger { flex: 1; }
 
     .notice {
       margin-top: 10px; padding: 12px 14px;
@@ -279,10 +375,29 @@
       border-radius: 14px;
     }
 
-    /* AI Advisor Chat */
+    /* Dedicated AI Advisor Panel */
+    .advisor-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
     .advisor-head {
       display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+      gap: 8px; flex-wrap: wrap;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--line);
+    }
+    .advisor-pane {
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .advisor-pane-title {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      font-weight: 600;
     }
     .toggle-pill {
       display: inline-flex; align-items: center; gap: 6px;
@@ -294,24 +409,19 @@
       cursor: pointer;
     }
     .chips {
-      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+      display: flex; flex-wrap: wrap; gap: 6px;
     }
     .chip {
       font-size: 0.8rem; padding: 6px 10px;
       border-radius: 999px;
-      background: var(--surface-2);
+      background: var(--surface);
       border: 1px solid var(--line);
       color: var(--muted);
     }
     .chat-box {
       display: flex; flex-direction: column; gap: 10px;
-      max-height: 46dvh; min-height: 180px;
+      max-height: 48dvh; min-height: 210px;
       overflow-y: auto;
-      padding: 12px;
-      background: var(--surface-2);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      margin-bottom: 10px;
     }
     .msg {
       max-width: 88%;
@@ -389,8 +499,54 @@
 <body>
   <div id="toast" class="toast" role="status"></div>
 
+  <!-- Smart Launch / Welcome View -->
+  <section id="welcomeView" class="welcome-shell">
+    <div class="welcome-card">
+      <div class="auth-top" style="margin-bottom:10px;">
+        <div class="hero-badge">✦ خزانتي الذكية · نسخة خاصة</div>
+        <button id="themeToggleWelcome" class="icon-btn" title="تبديل المظهر" aria-label="تبديل المظهر">☀️</button>
+      </div>
+
+      <h1 id="welcomeGreeting" class="welcome-title">أهلاً بك في خزانتك</h1>
+      <p class="welcome-sub">مساحة خاصة لحفظ ملابسك محلياً على جهازك، مع مستشار ذكي يقترح التنسيقات ويكشف النواقص.</p>
+
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div id="statItems" class="stat-num">0</div>
+          <div class="stat-lbl">قطع محفوظة</div>
+        </div>
+        <div class="stat-box">
+          <div id="statMode" class="stat-num">ضيف</div>
+          <div class="stat-lbl">وضع الدخول</div>
+        </div>
+        <div class="stat-box">
+          <div id="statKey" class="stat-num">—</div>
+          <div class="stat-lbl">مفتاح Gemini</div>
+        </div>
+      </div>
+
+      <div id="smartTip" class="smart-tip">جارٍ تهيئة الملخص الذكي...</div>
+
+      <div class="welcome-actions">
+        <button id="welcomeEnterBtn" class="primary" type="button">متابعة إلى التطبيق</button>
+        <div class="welcome-row">
+          <button id="welcomeAddBtn" type="button">＋ إضافة قطعة</button>
+          <button id="welcomeAdvisorBtn" type="button">✦ فتح المستشار</button>
+        </div>
+      </div>
+
+      <div class="welcome-foot">
+        <label>
+          <input id="skipWelcomeCheck" type="checkbox" style="width:auto; margin:0;" />
+          لا تظهر هذه الشاشة مجدداً
+        </label>
+        <button id="welcomeAuthBtn" class="ghost" style="padding:4px 8px; font-size:0.82rem;" type="button">الحسابات</button>
+      </div>
+    </div>
+  </section>
+
   <!-- Auth View -->
-  <section id="authView" class="auth-shell">
+  <section id="authView" class="auth-shell hidden">
     <div class="auth-card">
       <div class="auth-top">
         <div class="brand">
@@ -436,6 +592,7 @@
       </div>
       <div class="top-actions">
         <span id="countBadge" class="pill">0 قطعة</span>
+        <button id="reopenWelcomeBtn" class="icon-btn" title="الشاشة الترحيبية" aria-label="الشاشة الترحيبية">⌂</button>
         <button id="themeToggleApp" class="icon-btn" title="تبديل المظهر" aria-label="تبديل المظهر">☀️</button>
       </div>
     </header>
@@ -506,12 +663,12 @@
         <button id="saveItemBtn" class="primary" style="width:100%;">حفظ في الخزانة</button>
       </section>
 
-      <!-- AI Advisor Tab (Chat + Web Search) -->
-      <section id="tab-advisor" class="card hidden">
+      <!-- AI Advisor Tab (Standalone Room/Panel) -->
+      <section id="tab-advisor" class="card advisor-shell hidden">
         <div class="advisor-head">
           <div>
-            <h2 style="margin:0;">المستشار الذكي</h2>
-            <span class="item-meta">يحاورك بناءً على خزانتك ويبحث في الإنترنت عند التفعيل.</span>
+            <h2 style="margin:0;">خانة المستشار الذكي</h2>
+            <span class="item-meta">نموذج gemini-3.5-flash-lite · يحاورك بناءً على خزانتك.</span>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
             <label class="toggle-pill" title="تفعيل البحث عبر Google Search">
@@ -522,17 +679,26 @@
           </div>
         </div>
 
-        <div class="chips">
-          <button class="chip" type="button" data-q="اقترح لي تنسيقاً أنيقاً من خزانتي ليوم عمل رسمي وشتوي.">تنسيق عمل رسمي</button>
-          <button class="chip" type="button" data-q="ما هي أهم القطع الناقصة في خزانتي لتكتمل وتنسجم أكثر؟">كشف النواقص</button>
-          <button class="chip" type="button" data-q="ابحث عبر الإنترنت عن أفضل ألوان القمصان والأحذية المناسبة مع بليزر رمادي غامق.">بحث تنسيق ألوان</button>
+        <div class="advisor-pane">
+          <div class="advisor-pane-title">اقتراحات جاهزة</div>
+          <div class="chips">
+            <button class="chip" type="button" data-q="اقترح لي تنسيقاً أنيقاً من خزانتي ليوم عمل رسمي وشتوي.">تنسيق عمل رسمي</button>
+            <button class="chip" type="button" data-q="ما هي أهم القطع الناقصة في خزانتي لتكتمل وتنسجم أكثر؟">كشف النواقص</button>
+            <button class="chip" type="button" data-q="ابحث عبر الإنترنت عن أفضل ألوان القمصان والأحذية المناسبة مع بليزر رمادي غامق.">بحث تنسيق ألوان</button>
+          </div>
         </div>
 
-        <div id="chatBox" class="chat-box"></div>
+        <div class="advisor-pane">
+          <div class="advisor-pane-title">سجل المناقشة</div>
+          <div id="chatBox" class="chat-box"></div>
+        </div>
 
-        <div class="chat-input-row">
-          <textarea id="chatInput" rows="2" placeholder="اسأل المستشار عن أي تنسيق أو قطعة..."></textarea>
-          <button id="sendChatBtn" class="primary" style="height:54px;">إرسال</button>
+        <div class="advisor-pane">
+          <div class="advisor-pane-title">خانة كتابة الرسالة</div>
+          <div class="chat-input-row">
+            <textarea id="chatInput" rows="2" placeholder="اسأل المستشار عن أي تنسيق أو قطعة..."></textarea>
+            <button id="sendChatBtn" class="primary" style="height:54px;">إرسال</button>
+          </div>
         </div>
       </section>
 
@@ -570,6 +736,8 @@
     const USERS_KEY = "smardrobe_users_v1";
     const SESSION_KEY = "smardrobe_session_v1";
     const GEMINI_KEY = "smardrobe_gemini_key_v1";
+    const SKIP_WELCOME_KEY = "smardrobe_skip_welcome_v1";
+    const ADVISOR_MODEL = "gemini-3.5-flash-lite";
 
     const toastEl = document.getElementById("toast");
     let toastTimer = null;
@@ -585,13 +753,16 @@
       document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem(THEME_KEY, theme);
       const icon = theme === "light" ? "🌙" : "☀️";
-      document.getElementById("themeToggleAuth").textContent = icon;
-      document.getElementById("themeToggleApp").textContent = icon;
+      ["themeToggleWelcome", "themeToggleAuth", "themeToggleApp"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = icon;
+      });
       document.getElementById("metaTheme").setAttribute("content", theme === "light" ? "#f5f6f8" : "#0f1218");
     }
     const toggleTheme = () => applyTheme((document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark");
-    document.getElementById("themeToggleAuth").addEventListener("click", toggleTheme);
-    document.getElementById("themeToggleApp").addEventListener("click", toggleTheme);
+    ["themeToggleWelcome", "themeToggleAuth", "themeToggleApp"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", toggleTheme);
+    });
     applyTheme(localStorage.getItem(THEME_KEY) || "dark");
 
     // Auth & Per-user Storage
@@ -613,6 +784,59 @@
     const readChat = () => readJSON("smardrobe_chat_" + userSuffix(), []);
     const writeChat = (msgs) => localStorage.setItem("smardrobe_chat_" + userSuffix(), JSON.stringify(msgs));
 
+    function setTab(tab) {
+      document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      document.querySelectorAll("main > section").forEach((sec) => {
+        sec.classList.toggle("hidden", sec.id !== "tab-" + tab);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showWelcome(force = false) {
+      const skip = localStorage.getItem(SKIP_WELCOME_KEY) === "1";
+      if (skip && !force) {
+        enterApp();
+        return;
+      }
+      const s = readSession();
+      const items = readItems();
+      const hasKey = Boolean((localStorage.getItem(GEMINI_KEY) || "").trim());
+      const hour = new Date().getHours();
+      const period = hour < 12 ? "صباح الخير" : hour < 18 ? "مساء الخير" : "مساء الأناقة";
+      const who = s && !s.guest ? `، ${s.name}` : "";
+
+      document.getElementById("welcomeGreeting").textContent = `${period}${who}`;
+      document.getElementById("statItems").textContent = String(items.length);
+      document.getElementById("statMode").textContent = s ? (s.guest ? "ضيف" : "حساب") : "زائر";
+      const keyEl = document.getElementById("statKey");
+      keyEl.textContent = hasKey ? "جاهز" : "مفقود";
+      keyEl.className = "stat-num" + (hasKey ? " status-ok" : "");
+
+      const tip = !items.length
+        ? "نصيحة ذكية: ابدأ بإضافة 3 قطع أساسية (بليزر، قميص، وحذاء) ليفعل المستشار اقتراحات التنسيق."
+        : !hasKey
+          ? "نصيحة ذكية: خزانتك جاهزة؛ أضف مفتاح Gemini API من تبويب «الحساب» لتفعيل المستشار والبحث."
+          : `نصيحة ذكية: لديك ${items.length} قطعة محفوظة — جرّب «المستشار» لاقتراح تنسيق مناسب ليومك.`;
+      document.getElementById("smartTip").textContent = tip;
+      document.getElementById("skipWelcomeCheck").checked = skip;
+
+      document.getElementById("welcomeView").classList.remove("hidden");
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("appView").classList.add("hidden");
+    }
+
+    document.getElementById("skipWelcomeCheck").addEventListener("change", (e) => {
+      localStorage.setItem(SKIP_WELCOME_KEY, e.target.checked ? "1" : "0");
+    });
+    document.getElementById("welcomeEnterBtn").addEventListener("click", () => enterApp("wardrobe"));
+    document.getElementById("welcomeAddBtn").addEventListener("click", () => enterApp("add"));
+    document.getElementById("welcomeAdvisorBtn").addEventListener("click", () => enterApp("advisor"));
+    document.getElementById("welcomeAuthBtn").addEventListener("click", () => {
+      document.getElementById("welcomeView").classList.add("hidden");
+      document.getElementById("authView").classList.remove("hidden");
+    });
+    document.getElementById("reopenWelcomeBtn").addEventListener("click", () => showWelcome(true));
+
     function setAuthMode(mode) {
       authMode = mode;
       document.getElementById("modeLoginBtn").classList.toggle("active", mode === "login");
@@ -623,8 +847,9 @@
     document.getElementById("modeLoginBtn").addEventListener("click", () => setAuthMode("login"));
     document.getElementById("modeRegisterBtn").addEventListener("click", () => setAuthMode("register"));
 
-    function enterApp() {
+    function enterApp(initialTab = "wardrobe") {
       const s = readSession();
+      document.getElementById("welcomeView").classList.add("hidden");
       if (!s) {
         document.getElementById("authView").classList.remove("hidden");
         document.getElementById("appView").classList.add("hidden");
@@ -637,6 +862,7 @@
         ? "الوضع الحالي: ضيف — جميع بياناتك محفوظة محلياً على هذا الجهاز فقط."
         : `الحساب الحالي: ${s.name} (${s.email}) — تخزين محلي خاص.`;
       document.getElementById("geminiKeyInput").value = localStorage.getItem(GEMINI_KEY) || "";
+      setTab(initialTab);
       renderWardrobe();
       renderChat();
     }
@@ -680,22 +906,14 @@
 
     // Tabs
     document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        document.querySelectorAll("main > section").forEach((sec) => {
-          sec.classList.toggle("hidden", sec.id !== "tab-" + tab);
-        });
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      });
+      btn.addEventListener("click", () => setTab(btn.dataset.tab));
     });
 
     const escapeHtml = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
 
-    // Wardrobe Render
+    // Wardrobe Render + Delete Button
     function renderWardrobe() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const cat = document.getElementById("filterCategory").value;
@@ -719,7 +937,9 @@
           <div class="item-body">
             <div class="item-title">${escapeHtml(item.name)}</div>
             <div class="item-meta">${escapeHtml(item.category)}${item.color ? " · " + escapeHtml(item.color) : ""}</div>
-            <button class="danger" style="margin-top:auto;">حذف</button>
+            <div class="item-actions">
+              <button class="danger" type="button">حذف القطعة</button>
+            </div>
           </div>
         `;
         card.querySelector(".danger").addEventListener("click", () => {
@@ -786,7 +1006,7 @@
       box.textContent = "تنسيق مقترح: " + pick.map((p) => p.name).join(" + ");
     });
 
-    // AI Advisor Chat + Google Search Grounding
+    // AI Advisor Chat + Google Search Grounding (gemini-3.5-flash-lite)
     const chatBox = document.getElementById("chatBox");
     function renderChat() {
       const msgs = readChat();
@@ -817,6 +1037,55 @@
       chatBox.scrollTop = chatBox.scrollHeight;
     }
 
+    async function callGeminiAdvisor(key, systemText, contents, useSearch) {
+      const payload = {
+        systemInstruction: { parts: [{ text: systemText }] },
+        contents
+      };
+      if (useSearch) payload.tools = [{ google_search: {} }];
+
+      const res = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${ADVISOR_MODEL}:generateContent?key=${encodeURIComponent(key)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        }
+      );
+      const data = await res.json();
+      const errMsg = data?.error?.message || "";
+
+      if (errMsg && /interactions api/i.test(errMsg)) {
+        const promptText = `${systemText}\n\n${contents.map((c) => `${c.role === "user" ? "المستخدم" : "المستشار"}: ${c.parts[0].text}`).join("\n")}`;
+        const interRes = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": key
+          },
+          body: JSON.stringify({ model: ADVISOR_MODEL, input: promptText })
+        });
+        const interData = await interRes.json();
+        const interText = interData?.output_text
+          || interData?.outputs?.map((o) => o.text).filter(Boolean).join("\n")
+          || interData?.error?.message
+          || errMsg;
+        return { reply: interText, sources: [] };
+      }
+
+      const cand = data?.candidates?.[0];
+      const reply = cand?.content?.parts?.map((p) => p.text).filter(Boolean).join("\n")
+        || errMsg
+        || "تعذر الحصول على رد.";
+      const chunks = cand?.groundingMetadata?.groundingChunks || [];
+      const sources = chunks
+        .map((c) => c.web ? { title: c.web.title, uri: c.web.uri } : null)
+        .filter((x) => x && x.uri)
+        .slice(0, 4);
+
+      return { reply, sources };
+    }
+
     async function sendAdvisorMessage(textOverride) {
       const input = document.getElementById("chatInput");
       const text = (textOverride !== undefined ? textOverride : input.value).trim();
@@ -844,31 +1113,7 @@
       renderChat();
 
       try {
-        const payload = {
-          systemInstruction: { parts: [{ text: systemText }] },
-          contents
-        };
-        if (useSearch) payload.tools = [{ google_search: {} }];
-
-        const res = await fetch(
-          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          }
-        );
-        const data = await res.json();
-        const cand = data?.candidates?.[0];
-        const reply = cand?.content?.parts?.map((p) => p.text).filter(Boolean).join("\n")
-          || data?.error?.message
-          || "تعذر الحصول على رد.";
-        const chunks = cand?.groundingMetadata?.groundingChunks || [];
-        const sources = chunks
-          .map((c) => c.web ? { title: c.web.title, uri: c.web.uri } : null)
-          .filter((x) => x && x.uri)
-          .slice(0, 4);
-
+        const { reply, sources } = await callGeminiAdvisor(key, systemText, contents, useSearch);
         msgs.push({ role: "model", text: reply, sources });
       } catch (err) {
         msgs.push({ role: "model", text: "خطأ في الاتصال: " + err.message });
@@ -917,7 +1162,7 @@
       r.readAsText(file);
     });
 
-    enterApp();
+    showWelcome(false);
   </script>
 </body>
 </html>
