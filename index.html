@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+ <meta charset="UTF-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <meta name="robots" content="noindex, nofollow" />
+ <meta name="theme-color" content="#111111" />
+<title/<خزانتي الذكية<title <
+ <style>
+ :root {
+ --bg: #0e0f12;
+ --panel: #17191f;
+ --card: #1f222a;
+ --text: #f3f4f6;
+ --muted: #a1a7b3;
+ --accent: #c59b5f;
+ --border: #2e3340;
+ }
+ * { box-sizing: border-box; }
+ body {
+ margin: 0;
+ font-family: system-ui, -apple-system, sans-serif;
+ background: var(--bg);
+ color: var(--text);
+ padding: 16px;
+ }
+ header {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+ gap: 12px;
+ margin-bottom: 16px;
+ } h1 { margin: 0; font-size: 1.25rem; }
+ .tabs { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+ button {
+ background: var(--card);
+ color: var(--text);
+ border: 1px solid var(--border);
+ padding: 10px 14px;
+ border-radius: 10px;
+ cursor: pointer;
+ font-size: 0.95rem;
+ }
+ button.primary {
+ background: var(--accent);
+ color: #111;
+ border-color: var(--accent);
+ font-weight: 700;
+ }
+ .panel {
+ display: none;
+ background: var(--panel);
+ border: 1px solid var(--border);
+ border-radius: 14px;
+ padding: 16px;
+ }
+ .panel.active { display: block; }
+ .grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+ gap: 12px;
+ margin-top: 12px;
+ }
+ .item {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ overflow: hidden;
+ }
+ .item img { width: 100%; height: 150px; object-fit: cover; display: block; }
+ .item .meta { padding: 8px; font-size: 0.85rem; }
+ input, select, textarea {
+ width: 100%;
+ padding: 10px;
+ margin: 6px 0 12px;
+ border-radius: 10px;
+ border: 1px solid var(--border);
+ background: var(--card);
+ color: var(--text);
+ font-family: inherit; }
+ .status { color: var(--muted); font-size: 0.88rem; margin-top: 8px;
+line-height: 1.6; }
+ .result-box {
+ background: var(--card);
+ border: 1px solid var(--border);
+ border-radius: 12px;
+ padding: 14px;
+ margin-top: 12px;
+ white-space: pre-wrap;
+ line-height: 1.7;
+ }
+ </style>
+</head>
+<body>
+ <header>
+<1h/<خزانتي الذكية<1h <
+ <button id="installBtn" type="button">التطبيق تثبيت>/button>
+ </header>
+ <nav class="tabs" aria-label="التطبيق أقسام<"
+ <button type="button" class="tab-btn primary"
+data-tab="wardrobe">خزانتي>/button>
+ <button type="button" class="tab-btn" data-tab="add">قطعة إضافة>/button>
+ <button type="button" class="tab-btn" data-tab="stylist">والناقص التنسيق>/button>
+ <button type="button" class="tab-btn" data-tab="settings">والنسخ المفتاح>/button>
+ </nav>
+ <section id="tab-wardrobe" class="panel active">
+<p/<.القطع محفوظة محليًا على جهازك فقط<"wardrobeStatus="id" status="class p <
+ <div id="wardrobeGrid" class="grid"></div>
+ </section>
+ <section id="tab-add" class="panel">
+ <label for="itemName">القطعة اسم>/label>
+ <input id="itemName" type="text" placeholder="عسلي جوخ جاكيت :مثال "/<
+ <label for="itemCat">التصنيف>/label>
+ <select id="itemCat">
+<option/<معطف/جاكيت"<معطف / جاكيت"=value option <
+<option/<علوي"<علوي / كنزة"=value option <
+ <option value="بنطال"<بنطال>/option>
+ <option value="حذاء"<حذاء>/option>
+<option/<إكسسوار"<وشاح / حزام / إكسسوار"=value option <
+ </select>
+<label/)<صورة حقيقية )كاميرا أو ملف<"itemPhoto="for label <
+ <input id="itemPhoto" type="file" accept="image/*" capture="environment" />
+ <button id="saveItemBtn" class="primary" type="button">اًمحلي القطعة حفظ>/button>
+ <div id="addStatus" class="status"></div> </section>
+ <section id="tab-stylist" class="panel">
+ <label for="occasionInput">الطقس أو المناسبة>/label>
+مثال: عمل رسمي شتوي، أو إطاللة"=placeholder" text="type" occasionInput="id input <
+</ "أحادية داكنة مع لمسة عسلية
+صورة قطعة مرجعية أو إطاللة حالية )اختياري للرؤية<"stylePhotoInput="for label <
+<label/)<البصرية
+ <input id="stylePhotoInput" type="file" accept="image/*" capture="environment"
+/>
+ <button id="generateOutfitBtn" class="primary" type="button">غير اًقطع + اًتنسيق اقترح
+<button/<موجودة في خزانتي
+ <div id="stylistStatus" class="status"></div>
+ستظهر هنا التنسيقات المعتمدة على خزانتك مع<"box-result="class" stylistResult="id div <
+<div/<.قائمة واضحة بالقطع غير الموجودة لديك وكيفية دمجها
+ </section>
+ <section id="tab-settings" class="panel">
+<label/)<يُحفظ في المتصفح فقط) API Gemini مفتاح<"apiKeyInput="for label <
+ <input id="apiKeyInput" type="password" placeholder="هنا المفتاح ألصق "/<
+ <button id="saveKeyBtn" class="primary" type="button">المفتاح حفظ>/button>
+ <button id="exportBtn" type="button">احتياطية نسخة تصدير JSON</button>
+ <div id="settingsStatus" class="status"></div>
+ </section>
+ <script>
+ document.addEventListener("DOMContentLoaded", () => {
+ const STORAGE_KEY = "smart_wardrobe_items_v1";
+ const KEY_STORAGE = "smart_wardrobe_gemini_key_v1";
+ let deferredPrompt = null;
+ function readStorage(key, fallback) {
+ try {
+ const raw = localStorage.getItem(key);
+ return raw ? JSON.parse(raw) : fallback;
+ } catch (_) {
+ return fallback;
+ }
+ }
+ function writeStorage(key, value) {
+ try {
+ localStorage.setItem(key, typeof value === "string" ? value :
+JSON.stringify(value));
+ return true;
+ } catch (_) {
+ return false;
+ } }
+ const tabButtons = document.querySelectorAll(".tab-btn");
+ tabButtons.forEach((btn) => {
+ btn.addEventListener("click", () => {
+ const target = btn.dataset.tab;
+ tabButtons.forEach((b) => b.classList.toggle("primary", b === btn));
+ document.querySelectorAll(".panel").forEach((p) => {
+ p.classList.toggle("active", p.id === "tab-" + target);
+ });
+ });
+ });
+ function renderWardrobe() {
+ const grid = document.getElementById("wardrobeGrid");
+ const items = readStorage(STORAGE_KEY, []);
+ grid.innerHTML = "";
+ if (!items.length) {
+ال توجد قطع محفوظة بعد. أضف أول قطعة من<"status="class p = '<innerHTML.grid 
+;'<p/<.»تبويب »إضافة قطعة
+ return;
+ }
+ items.forEach((item) => {
+ const card = document.createElement("div");
+ card.className = "item";
+ const img = document.createElement("img");
+ img.src = item.photo;
+ img.alt = item.name;
+ const meta = document.createElement("div");
+ meta.className = "meta";
+ meta.textContent = `${item.name} — ${item.category}`;
+ card.appendChild(img);
+ card.appendChild(meta);
+ grid.appendChild(card);
+ });
+ }
+ document.getElementById("saveItemBtn").addEventListener("click", () => {
+ const name = document.getElementById("itemName").value.trim();
+ const category = document.getElementById("itemCat").value;
+ const file = document.getElementById("itemPhoto").files[0];
+ const status = document.getElementById("addStatus");
+ if (!name || !file) {
+;".يرجى إدخال االسم واختيار صورة حقيقية" = textContent.status 
+ return;
+ } const reader = new FileReader();
+ reader.onload = () => {
+ const items = readStorage(STORAGE_KEY, []);
+ items.unshift({ id: Date.now(), name, category, photo: reader.result });
+ const ok = writeStorage(STORAGE_KEY, items);
+تم حفظ القطعة محليًا." : "تعذر الحفظ في التخزين" ? ok = textContent.status 
+;".المحلي
+ if (ok) {
+ document.getElementById("itemName").value = "";
+ document.getElementById("itemPhoto").value = "";
+ renderWardrobe();
+ }
+ };
+ reader.readAsDataURL(file);
+ });
+ function fileToInlineData(file) {
+ return new Promise((resolve, reject) => {
+ const reader = new FileReader();
+ reader.onload = () => {
+ const parts = String(reader.result).split(",");
+ if (parts.length < 2) return reject(new Error("صالحة غير صورة;(("
+ resolve({ mimeType: file.type || "image/jpeg", data: parts[1] });
+ };
+ reader.onerror = reject;
+ reader.readAsDataURL(file);
+ });
+ }
+ document.getElementById("generateOutfitBtn").addEventListener("click", async
+() => {
+ const status = document.getElementById("stylistStatus");
+ const resultBox = document.getElementById("stylistResult");
+ const occasion = document.getElementById("occasionInput").value.trim() ||
+;"إطاللة يومية أنيقة"
+ const photoFile = document.getElementById("stylePhotoInput").files[0];
+ let apiKey = "";
+ try { apiKey = (localStorage.getItem(KEY_STORAGE) || "").trim(); } catch
+(_) {}
+ if (!apiKey) {
+;".«أوالً من تبويب »المفتاح والنسخ API Gemini أدخل مفتاح" = textContent.status 
+ return;
+ }
+ const items = readStorage(STORAGE_KEY, []);
+ const inventorySummary = items.map((i, idx) => `${idx + 1}. ${i.name}
+;".الخزانة فارغة حاليًا" || ("n("\join.})`)category.i{$( const prompt = [
+,":أنت منسق أزياء احترافي. حلل خزانة المستخدم التالية" 
+ inventorySummary,
+,`{occasion{$ :المناسبة/الطقس` 
+,":المطلوب باللغة العربية الفصحى الواضحة" 
+,".تنسيق كامل يعتمد على القطع الموجودة في الخزانة (1" 
+قائمة »قطع غير موجودة في خزانتك« )موسومة بوضوح أنها غير موجودة( تقترح إضافتها إلكمال (2" 
+,".التنسيق مع اللون والخامة والسبب
+".(تنسيق بديل يدمج القطع الموجودة مع القطع المقترحة )األحذية، األحزمة، األوشحة، الطبقات (3" 
+ ].join("\n");
+ const parts = [{ text: prompt }];
+ if (photoFile) {
+ try {
+ const inline = await fileToInlineData(photoFile);
+ parts.push({ inline_data: { mime_type: inline.mimeType, data:
+inline.data } });
+ } catch (_) {
+;".تعذر قراءة الصورة المرفقة، سيتم التحليل النصي للخزانة" = textContent.status 
+ }
+ }
+;"...جارٍ تحليل الخزانة واقتراح التنسيق والقطع الناقصة" = textContent.status 
+ try {
+ const resp = await fetch(
+ 
+`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generate
+Content?key=${encodeURIComponent(apiKey)}`,
+ {
+ method: "POST",
+ headers: { "Content-Type": "application/json" },
+ body: JSON.stringify({ contents: [{ parts }] })
+ }
+ );
+ const data = await resp.json();
+ if (!resp.ok) {
+ status.textContent = data?.error?.message || "استدعاء فشل Gemini API.";
+ return;
+ }
+ const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text ||
+;".لم يرد نص" || ("")join."")
+ resultBox.textContent = text;
+;".تم إنشاء التنسيق واقتراح القطع الناقصة" = textContent.status 
+ } catch (err) {
+تعذر" || message.?err (+ " :حدث خطأ في االتصال" = textContent.status 
+;("الوصول
+ } });
+ const savedKey = (() => {
+ try { return localStorage.getItem(KEY_STORAGE) || ""; } catch (_) { return
+""; }
+ })();
+ if (savedKey) document.getElementById("apiKeyInput").value = savedKey;
+ document.getElementById("saveKeyBtn").addEventListener("click", () => {
+ const val = document.getElementById("apiKeyInput").value.trim();
+ const ok = writeStorage(KEY_STORAGE, val);
+ document.getElementById("settingsStatus").textContent = ok
+".تم حفظ المفتاح في هذا المتصفح فقط" ? 
+;".تعذر حفظ المفتاح" : 
+ });
+ document.getElementById("exportBtn").addEventListener("click", () => {
+ const data = JSON.stringify(readStorage(STORAGE_KEY, []), null, 2);
+ const blob = new Blob([data], { type: "application/json" });
+ const url = URL.createObjectURL(blob);
+ const a = document.createElement("a");
+ a.href = url;
+ a.download = "wardrobe-backup.json";
+ a.click();
+ URL.revokeObjectURL(url);
+ });
+ window.addEventListener("beforeinstallprompt", (e) => {
+ e.preventDefault();
+ deferredPrompt = e;
+ });
+ document.getElementById("installBtn").addEventListener("click", async () =>
+{
+ const status = document.getElementById("wardrobeStatus");
+ if (deferredPrompt) {
+ deferredPrompt.prompt();
+ await deferredPrompt.userChoice;
+ deferredPrompt = null;
+ } else {
+ثم اختر »إضافة إلى الشاشة (⋮) Chrome للتثبيت: افتح قائمة" = textContent.status 
+;".«الرئيسية
+ }
+ });
+ try {
+ const manifest = {
+,"خزانتي الذكية" :name short_name: "خزانتي",
+ start_url: ".",
+ display: "standalone",
+ background_color: "#0e0f12",
+ theme_color: "#111111"
+ };
+ const mBlob = new Blob([JSON.stringify(manifest)], { type:
+"application/manifest+json" });
+ const link = document.createElement("link");
+ link.rel = "manifest";
+ link.href = URL.createObjectURL(mBlob);
+ document.head.appendChild(link);
+ } catch (_) {}
+ renderWardrobe();
+ });
+ </script>
+</body>
+</html>
