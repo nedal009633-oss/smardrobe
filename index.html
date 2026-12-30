@@ -1,124 +1,401 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="robots" content="noindex, nofollow" />
-  <meta name="theme-color" content="#111111" />
+  <meta name="theme-color" content="#0f1218" id="metaTheme" />
   <title>خزانتي الذكية</title>
   <style>
     :root {
-      --bg: #0e0f12;
-      --panel: #17191f;
-      --card: #1f222a;
-      --text: #f3f4f6;
-      --muted: #a1a7b3;
-      --accent: #c59b5f;
-      --border: #2e3340;
+      --bg: #0f1218;
+      --bg-glow: #181e2c;
+      --surface: #151923;
+      --surface-2: #1c2230;
+      --text: #f3f5fa;
+      --muted: #98a2b3;
+      --accent: #d4a862;
+      --accent-soft: rgba(212, 168, 98, 0.14);
+      --accent-ink: #12100c;
+      --line: rgba(255, 255, 255, 0.08);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+      --danger: #fca5a5;
+      --danger-bg: rgba(239, 68, 68, 0.12);
+      --radius: 16px;
     }
-    * { box-sizing: border-box; }
+
+    html[data-theme="light"] {
+      --bg: #f5f6f8;
+      --bg-glow: #ffffff;
+      --surface: #ffffff;
+      --surface-2: #f0f2f5;
+      --text: #161b26;
+      --muted: #5c6577;
+      --accent: #b07d32;
+      --accent-soft: rgba(176, 125, 50, 0.12);
+      --accent-ink: #ffffff;
+      --line: rgba(22, 27, 38, 0.1);
+      --shadow: 0 10px 28px rgba(16, 24, 40, 0.08);
+      --danger: #b91c1c;
+      --danger-bg: rgba(220, 38, 38, 0.08);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at top, var(--bg-glow) 0%, var(--bg) 52%);
       color: var(--text);
-      line-height: 1.6;
+      min-height: 100dvh;
+      transition: background 0.25s ease, color 0.25s ease;
     }
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(14, 15, 18, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+
+    .hidden { display: none !important; }
+
+    /* Auth Screen */
+    .auth-shell {
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 20px 16px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 410px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: var(--shadow);
+    }
+    .auth-top {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
       align-items: center;
       justify-content: space-between;
+      margin-bottom: 18px;
     }
-    h1 { margin: 0; font-size: 1.15rem; }
-    nav {
+    .brand {
       display: flex;
-      flex-wrap: nowrap;
-      overflow-x: auto;
-      gap: 6px;
-      padding-bottom: 2px;
-      max-width: 100%;
+      align-items: center;
+      gap: 10px;
     }
-    nav button {
-      white-space: nowrap;
-      font-size: 0.88rem;
-      padding: 6px 10px;
-    }
-    button, input, select, textarea {
-      font: inherit;
-      color: var(--text);
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 12px;
-    }
-    button { cursor: pointer; }
-    button.primary {
+    .brand-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
       background: var(--accent);
-      color: #111;
-      border-color: var(--accent);
-      font-weight: 600;
+      box-shadow: 0 0 12px var(--accent);
     }
-    button.active { outline: 2px solid var(--accent); }
-    main { max-width: 960px; margin: 0 auto; padding: 16px; }
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--border);
+    .auth-card h1 { margin: 0 0 4px; font-size: 1.25rem; }
+    .sub { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+
+    .seg {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 5px;
       border-radius: 12px;
-      padding: 16px;
       margin-bottom: 16px;
     }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 9px;
+      border-radius: 9px;
+      font-weight: 600;
+    }
+    .seg button.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    /* App Layout */
+    #appView { padding-bottom: 88px; }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+    }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      font-size: 1rem;
+    }
+    .pill {
+      font-size: 0.78rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      padding: 6px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .wrap { max-width: 880px; margin: 0 auto; padding: 18px 16px; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.22s ease;
+    }
+    .card + .card { margin-top: 14px; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 { margin: 0 0 6px; font-size: 1.12rem; }
+    .field { display: grid; gap: 6px; margin-bottom: 12px; }
+    .field label { font-size: 0.84rem; color: var(--muted); }
+    input, select, textarea {
+      width: 100%;
+      font: inherit;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+    .toolbar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    button {
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.92rem;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 11px 15px;
+      cursor: pointer;
+      transition: transform 0.08s ease, opacity 0.15s ease;
+    }
+    button:active { transform: scale(0.98); }
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: transparent;
+    }
+    button.ghost { background: transparent; }
+    button.danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border-color: transparent;
+      padding: 7px 10px;
+      font-size: 0.82rem;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 14px 0;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
       gap: 12px;
     }
     .item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 6px;
     }
     .item img {
       width: 100%;
-      height: 160px;
+      height: 150px;
       object-fit: cover;
-      border-radius: 8px;
-      background: #111;
+      background: var(--bg);
     }
-    .muted { color: var(--muted); font-size: 0.9rem; }
-    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .hidden { display: none; }
-    .status { margin-top: 10px; color: var(--accent); font-size: 0.92rem; }
+    .item-body {
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+    .item-title { font-size: 0.94rem; font-weight: 600; }
+    .item-meta { font-size: 0.8rem; color: var(--muted); }
+
+    .notice {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(212, 168, 98, 0.3);
+      font-size: 0.9rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 30;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      background: var(--surface);
+      border-top: 1px solid var(--line);
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      padding: 8px 4px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.76rem;
+    }
+    .nav-btn .ico { font-size: 1.05rem; line-height: 1; }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 60;
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(4px); }
   </style>
 </head>
 <body>
-  <header>
-    <h1>خزانتي الذكية</h1>
-    <nav>
-      <button id="installBtn" class="hidden">تثبيت التطبيق</button>
-      <button class="tabBtn active" data-tab="wardrobe">خزانتي</button>
-      <button class="tabBtn" data-tab="add">إضافة قطعة</button>
-      <button class="tabBtn" data-tab="missing">التنسيق والناقص</button>
-      <button class="tabBtn" data-tab="keys">المفتاح والنسخ</button>
-    </nav>
-  </header>
+  <div id="toast" class="toast" role="status"></div>
 
-  <main>
-    <section id="tab-wardrobe" class="panel">
-      <div class="row" style="justify-content: space-between; margin-bottom: 12px;">
-        <div class="row">
+  <!-- Auth View -->
+  <section id="authView" class="auth-shell">
+    <div class="auth-card">
+      <div class="auth-top">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <strong>خزانتي الذكية</strong>
+        </div>
+        <button id="themeToggleAuth" class="icon-btn" title="تبديل الوضع الليلي والنهاري" aria-label="تبديل المظهر">☀️</button>
+      </div>
+
+      <h1>أهلاً بك</h1>
+      <p class="sub">أنشئ حساباً لحفظ خزانتك محلياً على هذا الجهاز، أو ادخل مباشرة كضيف.</p>
+
+      <div class="seg" role="tablist">
+        <button id="modeLoginBtn" class="active" type="button">تسجيل الدخول</button>
+        <button id="modeRegisterBtn" type="button">إنشاء حساب</button>
+      </div>
+
+      <div id="registerNameWrap" class="field hidden">
+        <label for="authName">الاسم</label>
+        <input id="authName" placeholder="مثال: خالد" />
+      </div>
+      <div class="field">
+        <label for="authEmail">البريد الإلكتروني</label>
+        <input id="authEmail" type="email" placeholder="name@example.com" />
+      </div>
+      <div class="field">
+        <label for="authPass">كلمة المرور</label>
+        <input id="authPass" type="password" placeholder="••••••" />
+      </div>
+
+      <button id="authSubmitBtn" class="primary" style="width:100%;">دخول</button>
+      <div class="divider">أو</div>
+      <button id="guestBtn" class="ghost" style="width:100%;">الدخول كضيف</button>
+    </div>
+  </section>
+
+  <!-- Main App View -->
+  <div id="appView" class="hidden">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <strong id="headerUser">خزانتي الذكية</strong>
+      </div>
+      <div class="top-actions">
+        <span id="countBadge" class="pill">0 قطعة</span>
+        <button id="themeToggleApp" class="icon-btn" title="تبديل الوضع الليلي والنهاري" aria-label="تبديل المظهر">☀️</button>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <!-- Wardrobe Tab -->
+      <section id="tab-wardrobe" class="card">
+        <div class="toolbar">
+          <input id="searchInput" placeholder="ابحث عن قطعة..." />
+          <button id="suggestOutfitBtn" class="primary">اقتراح تنسيق</button>
+        </div>
+        <div class="field" style="margin-bottom: 14px;">
           <select id="filterCategory">
             <option value="">كل الفئات</option>
             <option value="بليزر / جاكيت">بليزر / جاكيت</option>
@@ -127,155 +404,290 @@
             <option value="حذاء">حذاء</option>
             <option value="إكسسوار">إكسسوار</option>
           </select>
-          <button id="suggestOutfitBtn" class="primary">اقتراح تنسيق</button>
         </div>
-        <span id="countLabel" class="muted">0 قطعة</span>
-      </div>
-      <div id="outfitBox" class="panel hidden" style="background: var(--card);"></div>
-      <div id="wardrobeGrid" class="grid"></div>
-    </section>
+        <div id="outfitBox" class="notice hidden"></div>
+        <div id="wardrobeGrid" class="grid" style="margin-top: 12px;"></div>
+      </section>
 
-    <section id="tab-add" class="panel hidden">
-      <h2 style="margin-top: 0;">إضافة قطعة جديدة</h2>
-      <div class="row" style="margin-bottom: 10px;">
-        <input id="itemName" placeholder="مثال: بليزر رمادي غامق" style="flex: 1; min-width: 180px;" />
-        <select id="itemCategory">
-          <option value="بليزر / جاكيت">بليزر / جاكيت</option>
-          <option value="قميص / كنزة">قميص / كنزة</option>
-          <option value="بنطال">بنطال</option>
-          <option value="حذاء">حذاء</option>
-          <option value="إكسسوار">إكسسوار</option>
-        </select>
-        <input id="itemColor" placeholder="اللون" style="width: 140px;" />
-      </div>
-      <div class="row" style="margin-bottom: 10px;">
-        <input id="itemPhoto" type="file" accept="image/*" />
-        <button id="saveItemBtn" class="primary">حفظ القطعة</button>
-      </div>
-      <div id="addStatus" class="status"></div>
-    </section>
+      <!-- Add Item Tab -->
+      <section id="tab-add" class="card hidden">
+        <h2>إضافة قطعة جديدة</h2>
+        <p class="sub">تُحفظ الصور والبيانات محلياً داخل حسابك على هذا الجهاز.</p>
+        <div class="field">
+          <label for="itemName">اسم القطعة</label>
+          <input id="itemName" placeholder="مثال: بليزر رمادي غامق" />
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="itemCategory">الفئة</label>
+            <select id="itemCategory">
+              <option value="بليزر / جاكيت">بليزر / جاكيت</option>
+              <option value="قميص / كنزة">قميص / كنزة</option>
+              <option value="بنطال">بنطال</option>
+              <option value="حذاء">حذاء</option>
+              <option value="إكسسوار">إكسسوار</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="itemColor">اللون</label>
+            <input id="itemColor" placeholder="مثال: رمادي" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="itemPhoto">صورة القطعة (اختياري)</label>
+          <input id="itemPhoto" type="file" accept="image/*" />
+        </div>
+        <button id="saveItemBtn" class="primary" style="width:100%;">حفظ في الخزانة</button>
+      </section>
 
-    <section id="tab-missing" class="panel hidden">
-      <h2 style="margin-top: 0;">التنسيق والقطع الناقصة</h2>
-      <p class="muted">يعتمد التحليل على قطع خزانتك ومفتاح Gemini API المحفوظ محلياً في جهازك.</p>
-      <textarea id="occasionInput" rows="3" style="width: 100%; margin-bottom: 10px;" placeholder="مثال: مراجعة في القصر العدلي أو لقاء رسمي شتوي..."></textarea>
-      <button id="analyzeMissingBtn" class="primary">تحليل النواقص بالذكاء الاصطناعي</button>
-      <div id="missingResult" class="panel hidden" style="margin-top: 12px; background: var(--card);"></div>
-    </section>
+      <!-- AI Missing Tab -->
+      <section id="tab-missing" class="card hidden">
+        <h2>التنسيق والقطع الناقصة</h2>
+        <p class="sub">تحليل سريع يعتمد على قطعك الحالية ومفتاح Gemini API المحفوظ في جهازك.</p>
+        <div class="field">
+          <label for="occasionInput">المناسبة أو طبيعة اليوم</label>
+          <textarea id="occasionInput" rows="3" placeholder="مثال: مراجعة رسمية صباحية أو لقاء شتوي..."></textarea>
+        </div>
+        <button id="analyzeMissingBtn" class="primary" style="width:100%;">تحليل النواقص بالذكاء الاصطناعي</button>
+        <div id="missingResult" class="notice hidden"></div>
+      </section>
 
-    <section id="tab-keys" class="panel hidden">
-      <h2 style="margin-top: 0;">المفتاح والنسخ الاحتياطي</h2>
-      <p class="muted">يُحفظ مفتاح Gemini API وبيانات الخزانة داخل <code>localStorage</code> على جهازك فقط.</p>
-      <div class="row" style="margin-bottom: 12px;">
-        <input id="geminiKeyInput" type="password" placeholder="الصق مفتاح Gemini API هنا" style="flex: 1; min-width: 220px;" />
-        <button id="saveKeyBtn" class="primary">حفظ المفتاح</button>
-      </div>
-      <div class="row">
-        <button id="exportBtn">تصدير نسخة JSON</button>
-        <input id="importFile" type="file" accept="application/json" />
-      </div>
-      <div id="keysStatus" class="status"></div>
-    </section>
-  </main>
+      <!-- Settings / Account Tab -->
+      <section id="tab-keys" class="card hidden">
+        <h2>الحساب والمفتاح</h2>
+        <p class="sub" id="accountInfo">الحالة: —</p>
+        <div class="field">
+          <label for="geminiKeyInput">مفتاح Gemini API</label>
+          <input id="geminiKeyInput" type="password" placeholder="AIza..." />
+        </div>
+        <button id="saveKeyBtn" class="primary" style="width:100%; margin-bottom: 12px;">حفظ المفتاح</button>
+
+        <div class="two-col" style="margin-bottom: 12px;">
+          <button id="exportBtn" class="ghost">تصدير JSON</button>
+          <label class="ghost" style="display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:12px; padding:11px 15px; cursor:pointer; font-size:0.92rem; font-weight:600;">
+            استيراد JSON
+            <input id="importFile" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+        <button id="logoutBtn" class="danger" style="width:100%; padding:11px;">تسجيل الخروج / تبديل الحساب</button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+      <button class="nav-btn active" data-tab="wardrobe"><span class="ico">👔</span><span>خزانتي</span></button>
+      <button class="nav-btn" data-tab="add"><span class="ico">＋</span><span>إضافة</span></button>
+      <button class="nav-btn" data-tab="missing"><span class="ico">✦</span><span>الناقص</span></button>
+      <button class="nav-btn" data-tab="keys"><span class="ico">⚙</span><span>الحساب</span></button>
+    </nav>
+  </div>
 
   <script>
-    const STORAGE_ITEMS = "smardrobe_items_v1";
-    const STORAGE_KEY = "smardrobe_gemini_key_v1";
+    const THEME_KEY = "smardrobe_theme_v1";
+    const USERS_KEY = "smardrobe_users_v1";
+    const SESSION_KEY = "smardrobe_session_v1";
+    const GEMINI_KEY = "smardrobe_gemini_key_v1";
 
-    const readItems = () => {
-      try { return JSON.parse(localStorage.getItem(STORAGE_ITEMS) || "[]"); }
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    // Theme Switcher
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      localStorage.setItem(THEME_KEY, theme);
+      const icon = theme === "light" ? "🌙" : "☀️";
+      document.getElementById("themeToggleAuth").textContent = icon;
+      document.getElementById("themeToggleApp").textContent = icon;
+      document.getElementById("metaTheme").setAttribute("content", theme === "light" ? "#f5f6f8" : "#0f1218");
+    }
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+    document.getElementById("themeToggleAuth").addEventListener("click", toggleTheme);
+    document.getElementById("themeToggleApp").addEventListener("click", toggleTheme);
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+
+    // Auth Logic (Local Accounts + Guest)
+    let authMode = "login";
+    const readUsers = () => {
+      try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
       catch { return []; }
     };
-    const writeItems = (items) => localStorage.setItem(STORAGE_ITEMS, JSON.stringify(items));
+    const writeUsers = (u) => localStorage.setItem(USERS_KEY, JSON.stringify(u));
+    const readSession = () => {
+      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
+      catch { return null; }
+    };
+    const writeSession = (s) => s ? localStorage.setItem(SESSION_KEY, JSON.stringify(s)) : localStorage.removeItem(SESSION_KEY);
+    const itemsStorageKey = () => {
+      const s = readSession();
+      if (!s || s.guest) return "smardrobe_items_guest_v1";
+      return "smardrobe_items_" + s.email.toLowerCase();
+    };
+    const readItems = () => {
+      try { return JSON.parse(localStorage.getItem(itemsStorageKey()) || "[]"); }
+      catch { return []; }
+    };
+    const writeItems = (items) => localStorage.setItem(itemsStorageKey(), JSON.stringify(items));
+
+    function setAuthMode(mode) {
+      authMode = mode;
+      document.getElementById("modeLoginBtn").classList.toggle("active", mode === "login");
+      document.getElementById("modeRegisterBtn").classList.toggle("active", mode === "register");
+      document.getElementById("registerNameWrap").classList.toggle("hidden", mode !== "register");
+      document.getElementById("authSubmitBtn").textContent = mode === "register" ? "إنشاء الحساب والدخول" : "دخول";
+    }
+    document.getElementById("modeLoginBtn").addEventListener("click", () => setAuthMode("login"));
+    document.getElementById("modeRegisterBtn").addEventListener("click", () => setAuthMode("register"));
+
+    function enterApp() {
+      const s = readSession();
+      if (!s) {
+        document.getElementById("authView").classList.remove("hidden");
+        document.getElementById("appView").classList.add("hidden");
+        return;
+      }
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("appView").classList.remove("hidden");
+      document.getElementById("headerUser").textContent = s.guest ? "خزانتي (ضيف)" : `خزانة ${s.name}`;
+      document.getElementById("accountInfo").textContent = s.guest
+        ? "أنت تستخدم التطبيق كضيف (البيانات محفوظة على هذا الجهاز)."
+        : `الحساب الحالي: ${s.name} (${s.email})`;
+      document.getElementById("geminiKeyInput").value = localStorage.getItem(GEMINI_KEY) || "";
+      renderWardrobe();
+    }
+
+    document.getElementById("authSubmitBtn").addEventListener("click", () => {
+      const name = document.getElementById("authName").value.trim();
+      const email = document.getElementById("authEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("authPass").value;
+
+      if (!email || !pass) return toast("أدخل البريد الإلكتروني وكلمة المرور");
+      const users = readUsers();
+
+      if (authMode === "register") {
+        if (!name) return toast("أدخل اسمك لإنشاء الحساب");
+        if (users.some((u) => u.email === email)) return toast("هذا البريد مسجل مسبقاً");
+        users.push({ name, email, pass: btoa(unescape(encodeURIComponent(pass))) });
+        writeUsers(users);
+        writeSession({ name, email, guest: false });
+        toast("تم إنشاء الحساب بنجاح");
+        enterApp();
+      } else {
+        const encoded = btoa(unescape(encodeURIComponent(pass)));
+        const found = users.find((u) => u.email === email && u.pass === encoded);
+        if (!found) return toast("البريد أو كلمة المرور غير صحيحة");
+        writeSession({ name: found.name, email: found.email, guest: false });
+        toast(`مرحباً ${found.name}`);
+        enterApp();
+      }
+    });
+
+    document.getElementById("guestBtn").addEventListener("click", () => {
+      writeSession({ name: "ضيف", email: "guest", guest: true });
+      toast("تم الدخول كضيف");
+      enterApp();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      writeSession(null);
+      toast("تم تسجيل الخروج");
+      enterApp();
+    });
 
     // Tabs
-    document.querySelectorAll(".tabBtn").forEach((btn) => {
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        document.querySelectorAll(".tabBtn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        const target = btn.dataset.tab;
+        const tab = btn.dataset.tab;
         document.querySelectorAll("main > section").forEach((sec) => {
-          sec.classList.toggle("hidden", sec.id !== "tab-" + target);
+          sec.classList.toggle("hidden", sec.id !== "tab-" + tab);
         });
+        window.scrollTo({ top: 0, behavior: "smooth" });
       });
     });
 
-    // Render wardrobe
-    const wardrobeGrid = document.getElementById("wardrobeGrid");
-    const filterCategory = document.getElementById("filterCategory");
-    const countLabel = document.getElementById("countLabel");
+    // Wardrobe Render & Filters
+    const escapeHtml = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
 
     function renderWardrobe() {
-      const items = readItems();
-      const cat = filterCategory.value;
-      const filtered = cat ? items.filter((i) => i.category === cat) : items;
-      countLabel.textContent = filtered.length + " قطعة";
-      wardrobeGrid.innerHTML = "";
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const cat = document.getElementById("filterCategory").value;
+      const all = readItems();
+      const list = all.filter((i) => {
+        const matchCat = !cat || i.category === cat;
+        const matchQ = !q || i.name.toLowerCase().includes(q) || (i.color || "").toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+      document.getElementById("countBadge").textContent = `${list.length} قطعة`;
+      const grid = document.getElementById("wardrobeGrid");
+      grid.innerHTML = "";
 
-      if (!filtered.length) {
-        wardrobeGrid.innerHTML = '<p class="muted">لا توجد قطع بعد. أضف أول قطعة من تبويب «إضافة قطعة».</p>';
+      if (!list.length) {
+        grid.innerHTML = '<div class="empty">لا توجد قطع مطابقة. اضغط «إضافة» من الشريط السفلي.</div>';
         return;
       }
 
-      filtered.forEach((item) => {
+      list.forEach((item) => {
         const card = document.createElement("div");
         card.className = "item";
         card.innerHTML = `
           ${item.photo ? `<img src="${item.photo}" alt="${escapeHtml(item.name)}" />` : ""}
-          <strong>${escapeHtml(item.name)}</strong>
-          <span class="muted">${escapeHtml(item.category)} · ${escapeHtml(item.color || "")}</span>
-          <button data-id="${item.id}" class="delBtn">حذف</button>
+          <div class="item-body">
+            <div class="item-title">${escapeHtml(item.name)}</div>
+            <div class="item-meta">${escapeHtml(item.category)}${item.color ? " · " + escapeHtml(item.color) : ""}</div>
+            <button class="danger" style="margin-top:auto;">حذف</button>
+          </div>
         `;
-        card.querySelector(".delBtn").addEventListener("click", () => {
+        card.querySelector(".danger").addEventListener("click", () => {
           writeItems(readItems().filter((x) => x.id !== item.id));
+          toast("تم حذف القطعة");
           renderWardrobe();
         });
-        wardrobeGrid.appendChild(card);
+        grid.appendChild(card);
       });
     }
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, (m) => ({
-        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
-    }
+    document.getElementById("filterCategory").addEventListener("change", renderWardrobe);
+    document.getElementById("searchInput").addEventListener("input", renderWardrobe);
 
-    filterCategory.addEventListener("change", renderWardrobe);
-
-    // Add item
+    // Add Item
     document.getElementById("saveItemBtn").addEventListener("click", () => {
       const name = document.getElementById("itemName").value.trim();
       const category = document.getElementById("itemCategory").value;
       const color = document.getElementById("itemColor").value.trim();
       const file = document.getElementById("itemPhoto").files[0];
-      const status = document.getElementById("addStatus");
 
-      if (!name) {
-        status.textContent = "اكتب اسم القطعة أولاً.";
-        return;
-      }
+      if (!name) return toast("اكتب اسم القطعة أولاً");
 
-      const saveWithPhoto = (photo) => {
+      const save = (photo) => {
         const items = readItems();
         items.unshift({ id: Date.now().toString(), name, category, color, photo });
         writeItems(items);
         document.getElementById("itemName").value = "";
         document.getElementById("itemColor").value = "";
         document.getElementById("itemPhoto").value = "";
-        status.textContent = "تم حفظ القطعة محلياً.";
+        toast("تم حفظ القطعة");
         renderWardrobe();
       };
 
       if (file) {
-        const reader = new FileReader();
-        reader.onload = () => saveWithPhoto(reader.result);
-        reader.readAsDataURL(file);
-      } else {
-        saveWithPhoto("");
-      }
+        const r = new FileReader();
+        r.onload = () => save(r.result);
+        r.readAsDataURL(file);
+      } else save("");
     });
 
-    // Quick local outfit suggestion
+    // Quick Outfit
     document.getElementById("suggestOutfitBtn").addEventListener("click", () => {
       const items = readItems();
       const box = document.getElementById("outfitBox");
@@ -284,53 +696,44 @@
         box.textContent = "أضف قطعتين على الأقل لاقتراح تنسيق.";
         return;
       }
-      const picked = [...items].sort(() => Math.random() - 0.5).slice(0, 3);
-      box.innerHTML = "<strong>تنسيق مقترح:</strong> " + picked.map((p) => escapeHtml(p.name)).join(" + ");
+      const pick = [...items].sort(() => Math.random() - 0.5).slice(0, 3);
+      box.textContent = "تنسيق مقترح: " + pick.map((p) => p.name).join(" + ");
     });
 
-    // Gemini analysis
+    // Gemini Analysis
     document.getElementById("analyzeMissingBtn").addEventListener("click", async () => {
-      const key = (localStorage.getItem(STORAGE_KEY) || "").trim();
+      const key = (localStorage.getItem(GEMINI_KEY) || "").trim();
       const occasion = document.getElementById("occasionInput").value.trim();
-      const result = document.getElementById("missingResult");
-      result.classList.remove("hidden");
-
+      const box = document.getElementById("missingResult");
+      box.classList.remove("hidden");
       if (!key) {
-        result.textContent = "احفظ مفتاح Gemini API أولاً من تبويب «المفتاح والنسخ».";
+        box.textContent = "احفظ مفتاح Gemini API أولاً من تبويب «الحساب».";
         return;
       }
-      result.textContent = "جارٍ التحليل...";
+      box.textContent = "جارٍ التحليل...";
       const summary = readItems().map((i) => `${i.name} (${i.category}, ${i.color})`).join("، ");
-
       try {
-        const res = await fetch(
+        const r = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
-              contents: [{
-                parts: [{
-                  text: `خزانتي الحالية: ${summary || "فارغة"}. المناسبة: ${occasion || "يومية"}. اقترح تنسيقاً مناسباً وأهم القطع الناقصة بالعربية باختصار.`
-                }]
-              }]
+              contents: [{ parts: [{ text: `خزانتي: ${summary || "فارغة"}. المناسبة: ${occasion || "يومية"}. اقترح تنسيقاً مناسباً وأهم القطع الناقصة بالعربية باختصار.` }] }]
             })
           }
         );
-        const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.error?.message || "تعذر قراءة الرد.";
-        result.textContent = text;
-      } catch (err) {
-        result.textContent = "خطأ في الاتصال: " + err.message;
+        const data = await r.json();
+        box.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.error?.message || "تعذر قراءة الرد.";
+      } catch (e) {
+        box.textContent = "خطأ في الاتصال: " + e.message;
       }
     });
 
-    // Keys & backup
-    const keyInput = document.getElementById("geminiKeyInput");
-    keyInput.value = localStorage.getItem(STORAGE_KEY) || "";
+    // Keys & Backup
     document.getElementById("saveKeyBtn").addEventListener("click", () => {
-      localStorage.setItem(STORAGE_KEY, keyInput.value.trim());
-      document.getElementById("keysStatus").textContent = "تم حفظ المفتاح محلياً.";
+      localStorage.setItem(GEMINI_KEY, document.getElementById("geminiKeyInput").value.trim());
+      toast("تم حفظ المفتاح محلياً");
     });
 
     document.getElementById("exportBtn").addEventListener("click", () => {
@@ -341,50 +744,29 @@
       a.download = "smardrobe-backup.json";
       a.click();
       URL.revokeObjectURL(url);
+      toast("تم تصدير النسخة");
     });
 
     document.getElementById("importFile").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
+      const r = new FileReader();
+      r.onload = () => {
         try {
-          const parsed = JSON.parse(reader.result);
+          const parsed = JSON.parse(r.result);
           if (Array.isArray(parsed)) {
             writeItems(parsed);
             renderWardrobe();
-            document.getElementById("keysStatus").textContent = "تم استيراد النسخة بنجاح.";
+            toast("تم استيراد النسخة بنجاح");
           }
         } catch {
-          document.getElementById("keysStatus").textContent = "ملف JSON غير صالح.";
+          toast("ملف JSON غير صالح");
         }
       };
-      reader.readAsText(file);
+      r.readAsText(file);
     });
 
-    // PWA install prompt
-    let deferredPrompt = null;
-    const installBtn = document.getElementById("installBtn");
-    window.addEventListener("beforeinstallprompt", (e) => {
-      e.preventDefault();
-      deferredPrompt = e;
-      installBtn.classList.remove("hidden");
-    });
-    installBtn.addEventListener("click", async () => {
-      if (!deferredPrompt) return;
-      deferredPrompt.prompt();
-      await deferredPrompt.userChoice;
-      deferredPrompt = null;
-      installBtn.classList.add("hidden");
-    });
-
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.getRegistrations().then((regs) => {
-        regs.forEach((r) => r.unregister());
-      }).catch(() => {});
-    }
-
-    renderWardrobe();
+    enterApp();
   </script>
 </body>
 </html>
