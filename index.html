@@ -39,7 +39,19 @@
       justify-content: space-between;
     }
     h1 { margin: 0; font-size: 1.15rem; }
-    nav { display: flex; flex-wrap: wrap; gap: 6px; }
+    nav {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 6px;
+      padding-bottom: 2px;
+      max-width: 100%;
+    }
+    nav button {
+      white-space: nowrap;
+      font-size: 0.88rem;
+      padding: 6px 10px;
+    }
     button, input, select, textarea {
       font: inherit;
       color: var(--text);
@@ -155,4 +167,224 @@
       <h2 style="margin-top: 0;">المفتاح والنسخ الاحتياطي</h2>
       <p class="muted">يُحفظ مفتاح Gemini API وبيانات الخزانة داخل <code>localStorage</code> على جهازك فقط.</p>
       <div class="row" style="margin-bottom: 12px;">
-        <input id="geminiKeyInput" type="password" placeholder
+        <input id="geminiKeyInput" type="password" placeholder="الصق مفتاح Gemini API هنا" style="flex: 1; min-width: 220px;" />
+        <button id="saveKeyBtn" class="primary">حفظ المفتاح</button>
+      </div>
+      <div class="row">
+        <button id="exportBtn">تصدير نسخة JSON</button>
+        <input id="importFile" type="file" accept="application/json" />
+      </div>
+      <div id="keysStatus" class="status"></div>
+    </section>
+  </main>
+
+  <script>
+    const STORAGE_ITEMS = "smardrobe_items_v1";
+    const STORAGE_KEY = "smardrobe_gemini_key_v1";
+
+    const readItems = () => {
+      try { return JSON.parse(localStorage.getItem(STORAGE_ITEMS) || "[]"); }
+      catch { return []; }
+    };
+    const writeItems = (items) => localStorage.setItem(STORAGE_ITEMS, JSON.stringify(items));
+
+    // Tabs
+    document.querySelectorAll(".tabBtn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tabBtn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        document.querySelectorAll("main > section").forEach((sec) => {
+          sec.classList.toggle("hidden", sec.id !== "tab-" + target);
+        });
+      });
+    });
+
+    // Render wardrobe
+    const wardrobeGrid = document.getElementById("wardrobeGrid");
+    const filterCategory = document.getElementById("filterCategory");
+    const countLabel = document.getElementById("countLabel");
+
+    function renderWardrobe() {
+      const items = readItems();
+      const cat = filterCategory.value;
+      const filtered = cat ? items.filter((i) => i.category === cat) : items;
+      countLabel.textContent = filtered.length + " قطعة";
+      wardrobeGrid.innerHTML = "";
+
+      if (!filtered.length) {
+        wardrobeGrid.innerHTML = '<p class="muted">لا توجد قطع بعد. أضف أول قطعة من تبويب «إضافة قطعة».</p>';
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = "item";
+        card.innerHTML = `
+          ${item.photo ? `<img src="${item.photo}" alt="${escapeHtml(item.name)}" />` : ""}
+          <strong>${escapeHtml(item.name)}</strong>
+          <span class="muted">${escapeHtml(item.category)} · ${escapeHtml(item.color || "")}</span>
+          <button data-id="${item.id}" class="delBtn">حذف</button>
+        `;
+        card.querySelector(".delBtn").addEventListener("click", () => {
+          writeItems(readItems().filter((x) => x.id !== item.id));
+          renderWardrobe();
+        });
+        wardrobeGrid.appendChild(card);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    filterCategory.addEventListener("change", renderWardrobe);
+
+    // Add item
+    document.getElementById("saveItemBtn").addEventListener("click", () => {
+      const name = document.getElementById("itemName").value.trim();
+      const category = document.getElementById("itemCategory").value;
+      const color = document.getElementById("itemColor").value.trim();
+      const file = document.getElementById("itemPhoto").files[0];
+      const status = document.getElementById("addStatus");
+
+      if (!name) {
+        status.textContent = "اكتب اسم القطعة أولاً.";
+        return;
+      }
+
+      const saveWithPhoto = (photo) => {
+        const items = readItems();
+        items.unshift({ id: Date.now().toString(), name, category, color, photo });
+        writeItems(items);
+        document.getElementById("itemName").value = "";
+        document.getElementById("itemColor").value = "";
+        document.getElementById("itemPhoto").value = "";
+        status.textContent = "تم حفظ القطعة محلياً.";
+        renderWardrobe();
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = () => saveWithPhoto(reader.result);
+        reader.readAsDataURL(file);
+      } else {
+        saveWithPhoto("");
+      }
+    });
+
+    // Quick local outfit suggestion
+    document.getElementById("suggestOutfitBtn").addEventListener("click", () => {
+      const items = readItems();
+      const box = document.getElementById("outfitBox");
+      box.classList.remove("hidden");
+      if (items.length < 2) {
+        box.textContent = "أضف قطعتين على الأقل لاقتراح تنسيق.";
+        return;
+      }
+      const picked = [...items].sort(() => Math.random() - 0.5).slice(0, 3);
+      box.innerHTML = "<strong>تنسيق مقترح:</strong> " + picked.map((p) => escapeHtml(p.name)).join(" + ");
+    });
+
+    // Gemini analysis
+    document.getElementById("analyzeMissingBtn").addEventListener("click", async () => {
+      const key = (localStorage.getItem(STORAGE_KEY) || "").trim();
+      const occasion = document.getElementById("occasionInput").value.trim();
+      const result = document.getElementById("missingResult");
+      result.classList.remove("hidden");
+
+      if (!key) {
+        result.textContent = "احفظ مفتاح Gemini API أولاً من تبويب «المفتاح والنسخ».";
+        return;
+      }
+      result.textContent = "جارٍ التحليل...";
+      const summary = readItems().map((i) => `${i.name} (${i.category}, ${i.color})`).join("، ");
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{
+                parts: [{
+                  text: `خزانتي الحالية: ${summary || "فارغة"}. المناسبة: ${occasion || "يومية"}. اقترح تنسيقاً مناسباً وأهم القطع الناقصة بالعربية باختصار.`
+                }]
+              }]
+            })
+          }
+        );
+        const data = await res.json();
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.error?.message || "تعذر قراءة الرد.";
+        result.textContent = text;
+      } catch (err) {
+        result.textContent = "خطأ في الاتصال: " + err.message;
+      }
+    });
+
+    // Keys & backup
+    const keyInput = document.getElementById("geminiKeyInput");
+    keyInput.value = localStorage.getItem(STORAGE_KEY) || "";
+    document.getElementById("saveKeyBtn").addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEY, keyInput.value.trim());
+      document.getElementById("keysStatus").textContent = "تم حفظ المفتاح محلياً.";
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(readItems(), null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "smardrobe-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed)) {
+            writeItems(parsed);
+            renderWardrobe();
+            document.getElementById("keysStatus").textContent = "تم استيراد النسخة بنجاح.";
+          }
+        } catch {
+          document.getElementById("keysStatus").textContent = "ملف JSON غير صالح.";
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    // PWA install prompt
+    let deferredPrompt = null;
+    const installBtn = document.getElementById("installBtn");
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.classList.remove("hidden");
+    });
+    installBtn.addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      installBtn.classList.add("hidden");
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => r.unregister());
+      }).catch(() => {});
+    }
+
+    renderWardrobe();
+  </script>
+</body>
+</html>
