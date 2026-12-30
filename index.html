@@ -75,20 +75,14 @@
       justify-content: space-between;
       margin-bottom: 18px;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .brand { display: flex; align-items: center; gap: 10px; }
     .brand-dot {
-      width: 11px;
-      height: 11px;
-      border-radius: 999px;
+      width: 11px; height: 11px; border-radius: 999px;
       background: var(--accent);
       box-shadow: 0 0 12px var(--accent);
     }
     .auth-card h1 { margin: 0 0 4px; font-size: 1.25rem; }
-    .sub { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+    .sub { margin: 0 0 14px; color: var(--muted); font-size: 0.88rem; line-height: 1.5; }
 
     .seg {
       display: grid;
@@ -116,49 +110,38 @@
     /* App Layout */
     #appView { padding-bottom: 88px; }
     .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 16px;
+      position: sticky; top: 0; z-index: 20;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 12px 16px;
       background: var(--surface);
       border-bottom: 1px solid var(--line);
     }
     .top-actions { display: flex; align-items: center; gap: 8px; }
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      padding: 0;
-      display: grid;
-      place-items: center;
+      width: 38px; height: 38px; padding: 0;
+      display: grid; place-items: center;
       border-radius: 11px;
       background: var(--surface-2);
       border: 1px solid var(--line);
       font-size: 1rem;
     }
     .pill {
-      font-size: 0.78rem;
-      color: var(--muted);
+      font-size: 0.78rem; color: var(--muted);
       background: var(--surface-2);
       border: 1px solid var(--line);
-      padding: 6px 10px;
-      border-radius: 999px;
+      padding: 6px 10px; border-radius: 999px;
       white-space: nowrap;
     }
 
-    .wrap { max-width: 880px; margin: 0 auto; padding: 18px 16px; }
+    .wrap { max-width: 880px; margin: 0 auto; padding: 16px; }
     .card {
       background: var(--surface);
       border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 18px;
       box-shadow: var(--shadow);
-      animation: fadeIn 0.22s ease;
+      animation: fadeIn 0.2s ease;
     }
-    .card + .card { margin-top: 14px; }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -168,9 +151,7 @@
     .field { display: grid; gap: 6px; margin-bottom: 12px; }
     .field label { font-size: 0.84rem; color: var(--muted); }
     input, select, textarea {
-      width: 100%;
-      font: inherit;
-      color: var(--text);
+      width: 100%; font: inherit; color: var(--text);
       background: var(--surface-2);
       border: 1px solid var(--line);
       border-radius: 12px;
@@ -182,27 +163,25 @@
 
     .two-col {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
       gap: 10px;
     }
     .toolbar {
       display: grid;
       grid-template-columns: 1fr auto;
       gap: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     button {
-      font: inherit;
-      font-weight: 600;
-      font-size: 0.92rem;
+      font: inherit; font-weight: 600; font-size: 0.9rem;
       border-radius: 12px;
       border: 1px solid var(--line);
       background: var(--surface-2);
       color: var(--text);
-      padding: 11px 15px;
+      padding: 11px 14px;
       cursor: pointer;
-      transition: transform 0.08s ease, opacity 0.15s ease;
+      transition: transform 0.08s ease;
     }
     button:active { transform: scale(0.98); }
     button.primary {
@@ -219,20 +198,50 @@
       font-size: 0.82rem;
     }
     .divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 14px 0;
-      color: var(--muted);
-      font-size: 0.82rem;
+      display: flex; align-items: center; gap: 10px;
+      margin: 14px 0; color: var(--muted); font-size: 0.82rem;
     }
     .divider::before, .divider::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--line);
+      content: ""; flex: 1; height: 1px; background: var(--line);
     }
 
+    /* Photo picker buttons */
+    .photo-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .picker-btn {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1px dashed rgba(212, 168, 98, 0.45);
+      background: var(--accent-soft);
+      color: var(--text);
+      font-size: 0.88rem; font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+    .preview-wrap {
+      position: relative;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+    }
+    .preview-wrap img {
+      width: 100%; max-height: 220px; object-fit: cover; display: block;
+    }
+    .preview-remove {
+      position: absolute; top: 8px; left: 8px;
+      background: rgba(0, 0, 0, 0.65); color: #fff;
+      border: none; border-radius: 999px;
+      padding: 5px 10px; font-size: 0.78rem;
+    }
+
+    /* Grid Items */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
@@ -243,92 +252,135 @@
       border: 1px solid var(--line);
       border-radius: 14px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
+      display: flex; flex-direction: column;
     }
     .item img {
-      width: 100%;
-      height: 150px;
-      object-fit: cover;
-      background: var(--bg);
+      width: 100%; height: 150px; object-fit: cover; background: var(--bg);
     }
     .item-body {
-      padding: 11px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex: 1;
+      padding: 11px; display: flex; flex-direction: column; gap: 6px; flex: 1;
     }
     .item-title { font-size: 0.94rem; font-weight: 600; }
     .item-meta { font-size: 0.8rem; color: var(--muted); }
 
     .notice {
-      margin-top: 12px;
-      padding: 12px 14px;
+      margin-top: 10px; padding: 12px 14px;
       border-radius: 12px;
       background: var(--accent-soft);
       border: 1px solid rgba(212, 168, 98, 0.3);
-      font-size: 0.9rem;
-      line-height: 1.6;
+      font-size: 0.9rem; line-height: 1.6;
       white-space: pre-wrap;
     }
     .empty {
       grid-column: 1 / -1;
-      text-align: center;
-      padding: 36px 16px;
+      text-align: center; padding: 34px 16px;
       color: var(--muted);
       border: 1px dashed var(--line);
       border-radius: 14px;
     }
 
+    /* AI Advisor Chat */
+    .advisor-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 8px; flex-wrap: wrap; margin-bottom: 10px;
+    }
+    .toggle-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 0.8rem; color: var(--text);
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .chips {
+      display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px;
+    }
+    .chip {
+      font-size: 0.8rem; padding: 6px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .chat-box {
+      display: flex; flex-direction: column; gap: 10px;
+      max-height: 46dvh; min-height: 180px;
+      overflow-y: auto;
+      padding: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      margin-bottom: 10px;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .msg.user {
+      align-self: flex-start;
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-bottom-right-radius: 4px;
+    }
+    .msg.ai {
+      align-self: flex-end;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-bottom-left-radius: 4px;
+    }
+    .sources {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; gap: 6px;
+    }
+    .sources a {
+      font-size: 0.76rem;
+      color: var(--accent);
+      text-decoration: none;
+      background: var(--accent-soft);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .chat-input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: end;
+    }
+
     /* Bottom Navigation */
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 30;
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      display: grid; grid-template-columns: repeat(4, 1fr);
       gap: 4px;
       padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
       background: var(--surface);
       border-top: 1px solid var(--line);
     }
     .nav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      padding: 8px 4px;
-      border: none;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--muted);
-      font-size: 0.76rem;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 8px 4px; border: none; border-radius: 12px;
+      background: transparent; color: var(--muted); font-size: 0.76rem;
     }
     .nav-btn .ico { font-size: 1.05rem; line-height: 1; }
-    .nav-btn.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
+    .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
 
     /* Toast */
     .toast {
-      position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%);
       z-index: 60;
-      background: var(--text);
-      color: var(--bg);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-size: 0.86rem;
-      font-weight: 600;
+      background: var(--text); color: var(--bg);
+      padding: 10px 16px; border-radius: 999px;
+      font-size: 0.86rem; font-weight: 600;
       box-shadow: var(--shadow);
-      opacity: 0;
-      pointer-events: none;
+      opacity: 0; pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(4px); }
@@ -345,11 +397,11 @@
           <span class="brand-dot"></span>
           <strong>خزانتي الذكية</strong>
         </div>
-        <button id="themeToggleAuth" class="icon-btn" title="تبديل الوضع الليلي والنهاري" aria-label="تبديل المظهر">☀️</button>
+        <button id="themeToggleAuth" class="icon-btn" title="تبديل المظهر" aria-label="تبديل المظهر">☀️</button>
       </div>
 
-      <h1>أهلاً بك</h1>
-      <p class="sub">أنشئ حساباً لحفظ خزانتك محلياً على هذا الجهاز، أو ادخل مباشرة كضيف.</p>
+      <h1>استخدام شخصي خاص</h1>
+      <p class="sub">كل بياناتك وصورك تبقى داخل جهازك فقط ولا تُرسل إلى أي خادم خارجي. أنشئ حساباً محلياً أو ادخل كضيف.</p>
 
       <div class="seg" role="tablist">
         <button id="modeLoginBtn" class="active" type="button">تسجيل الدخول</button>
@@ -384,7 +436,7 @@
       </div>
       <div class="top-actions">
         <span id="countBadge" class="pill">0 قطعة</span>
-        <button id="themeToggleApp" class="icon-btn" title="تبديل الوضع الليلي والنهاري" aria-label="تبديل المظهر">☀️</button>
+        <button id="themeToggleApp" class="icon-btn" title="تبديل المظهر" aria-label="تبديل المظهر">☀️</button>
       </div>
     </header>
 
@@ -392,10 +444,10 @@
       <!-- Wardrobe Tab -->
       <section id="tab-wardrobe" class="card">
         <div class="toolbar">
-          <input id="searchInput" placeholder="ابحث عن قطعة..." />
-          <button id="suggestOutfitBtn" class="primary">اقتراح تنسيق</button>
+          <input id="searchInput" placeholder="ابحث بالاسم أو اللون..." />
+          <button id="suggestOutfitBtn" class="primary">اقتراح سريع</button>
         </div>
-        <div class="field" style="margin-bottom: 14px;">
+        <div class="field" style="margin-bottom: 12px;">
           <select id="filterCategory">
             <option value="">كل الفئات</option>
             <option value="بليزر / جاكيت">بليزر / جاكيت</option>
@@ -412,7 +464,7 @@
       <!-- Add Item Tab -->
       <section id="tab-add" class="card hidden">
         <h2>إضافة قطعة جديدة</h2>
-        <p class="sub">تُحفظ الصور والبيانات محلياً داخل حسابك على هذا الجهاز.</p>
+        <p class="sub">اختر صورة من الملفات أو التقطها بالكاميرا مباشرة. تُحفظ محلياً في جهازك فقط.</p>
         <div class="field">
           <label for="itemName">اسم القطعة</label>
           <input id="itemName" placeholder="مثال: بليزر رمادي غامق" />
@@ -433,38 +485,70 @@
             <input id="itemColor" placeholder="مثال: رمادي" />
           </div>
         </div>
-        <div class="field">
-          <label for="itemPhoto">صورة القطعة (اختياري)</label>
-          <input id="itemPhoto" type="file" accept="image/*" />
+
+        <label style="font-size:0.84rem; color:var(--muted); display:block; margin-bottom:6px;">صورة القطعة</label>
+        <div class="photo-actions">
+          <label class="picker-btn">
+            📁 اختيار من الملفات
+            <input id="itemPhotoFile" type="file" accept="image/*" class="hidden" />
+          </label>
+          <label class="picker-btn">
+            📷 فتح الكاميرا
+            <input id="itemPhotoCamera" type="file" accept="image/*" capture="environment" class="hidden" />
+          </label>
         </div>
+
+        <div id="photoPreviewWrap" class="preview-wrap hidden">
+          <img id="photoPreviewImg" alt="معاينة الصورة" />
+          <button id="removePreviewBtn" class="preview-remove" type="button">إزالة الصورة</button>
+        </div>
+
         <button id="saveItemBtn" class="primary" style="width:100%;">حفظ في الخزانة</button>
       </section>
 
-      <!-- AI Missing Tab -->
-      <section id="tab-missing" class="card hidden">
-        <h2>التنسيق والقطع الناقصة</h2>
-        <p class="sub">تحليل سريع يعتمد على قطعك الحالية ومفتاح Gemini API المحفوظ في جهازك.</p>
-        <div class="field">
-          <label for="occasionInput">المناسبة أو طبيعة اليوم</label>
-          <textarea id="occasionInput" rows="3" placeholder="مثال: مراجعة رسمية صباحية أو لقاء شتوي..."></textarea>
+      <!-- AI Advisor Tab (Chat + Web Search) -->
+      <section id="tab-advisor" class="card hidden">
+        <div class="advisor-head">
+          <div>
+            <h2 style="margin:0;">المستشار الذكي</h2>
+            <span class="item-meta">يحاورك بناءً على خزانتك ويبحث في الإنترنت عند التفعيل.</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <label class="toggle-pill" title="تفعيل البحث عبر Google Search">
+              <input id="webSearchToggle" type="checkbox" checked style="width:auto; margin:0;" />
+              بحث الإنترنت
+            </label>
+            <button id="clearChatBtn" class="danger" type="button">مسح</button>
+          </div>
         </div>
-        <button id="analyzeMissingBtn" class="primary" style="width:100%;">تحليل النواقص بالذكاء الاصطناعي</button>
-        <div id="missingResult" class="notice hidden"></div>
+
+        <div class="chips">
+          <button class="chip" type="button" data-q="اقترح لي تنسيقاً أنيقاً من خزانتي ليوم عمل رسمي وشتوي.">تنسيق عمل رسمي</button>
+          <button class="chip" type="button" data-q="ما هي أهم القطع الناقصة في خزانتي لتكتمل وتنسجم أكثر؟">كشف النواقص</button>
+          <button class="chip" type="button" data-q="ابحث عبر الإنترنت عن أفضل ألوان القمصان والأحذية المناسبة مع بليزر رمادي غامق.">بحث تنسيق ألوان</button>
+        </div>
+
+        <div id="chatBox" class="chat-box"></div>
+
+        <div class="chat-input-row">
+          <textarea id="chatInput" rows="2" placeholder="اسأل المستشار عن أي تنسيق أو قطعة..."></textarea>
+          <button id="sendChatBtn" class="primary" style="height:54px;">إرسال</button>
+        </div>
       </section>
 
-      <!-- Settings / Account Tab -->
+      <!-- Account / Settings Tab -->
       <section id="tab-keys" class="card hidden">
         <h2>الحساب والمفتاح</h2>
         <p class="sub" id="accountInfo">الحالة: —</p>
         <div class="field">
-          <label for="geminiKeyInput">مفتاح Gemini API</label>
+          <label for="geminiKeyInput">مفتاح Gemini API (محفوظ على جهازك فقط)</label>
           <input id="geminiKeyInput" type="password" placeholder="AIza..." />
         </div>
-        <button id="saveKeyBtn" class="primary" style="width:100%; margin-bottom: 12px;">حفظ المفتاح</button>
+        <button id="saveKeyBtn" class="primary" style="width:100%; margin-bottom:12px;">حفظ المفتاح</button>
 
-        <div class="two-col" style="margin-bottom: 12px;">
-          <button id="exportBtn" class="ghost">تصدير JSON</button>
-          <label class="ghost" style="display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:12px; padding:11px 15px; cursor:pointer; font-size:0.92rem; font-weight:600;">
+        <div class="two-col" style="margin-bottom:12px;">
+          <button id="exportBtn" class="ghost">تصدير الخزانة JSON</button>
+          <label class="ghost" style="display:flex; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:12px; padding:11px 14px; cursor:pointer; font-size:0.9rem; font-weight:600;">
             استيراد JSON
             <input id="importFile" type="file" accept="application/json" class="hidden" />
           </label>
@@ -476,7 +560,7 @@
     <nav class="bottom-nav" aria-label="التنقل الرئيسي">
       <button class="nav-btn active" data-tab="wardrobe"><span class="ico">👔</span><span>خزانتي</span></button>
       <button class="nav-btn" data-tab="add"><span class="ico">＋</span><span>إضافة</span></button>
-      <button class="nav-btn" data-tab="missing"><span class="ico">✦</span><span>الناقص</span></button>
+      <button class="nav-btn" data-tab="advisor"><span class="ico">✦</span><span>المستشار</span></button>
       <button class="nav-btn" data-tab="keys"><span class="ico">⚙</span><span>الحساب</span></button>
     </nav>
   </div>
@@ -496,7 +580,7 @@
       toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
     }
 
-    // Theme Switcher
+    // Theme
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       localStorage.setItem(THEME_KEY, theme);
@@ -505,36 +589,29 @@
       document.getElementById("themeToggleApp").textContent = icon;
       document.getElementById("metaTheme").setAttribute("content", theme === "light" ? "#f5f6f8" : "#0f1218");
     }
-    function toggleTheme() {
-      const current = document.documentElement.getAttribute("data-theme") || "dark";
-      applyTheme(current === "dark" ? "light" : "dark");
-    }
+    const toggleTheme = () => applyTheme((document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark");
     document.getElementById("themeToggleAuth").addEventListener("click", toggleTheme);
     document.getElementById("themeToggleApp").addEventListener("click", toggleTheme);
     applyTheme(localStorage.getItem(THEME_KEY) || "dark");
 
-    // Auth Logic (Local Accounts + Guest)
+    // Auth & Per-user Storage
     let authMode = "login";
-    const readUsers = () => {
-      try { return JSON.parse(localStorage.getItem(USERS_KEY) || "[]"); }
-      catch { return []; }
+    const readJSON = (k, fallback) => {
+      try { return JSON.parse(localStorage.getItem(k) || JSON.stringify(fallback)); }
+      catch { return fallback; }
     };
+    const readUsers = () => readJSON(USERS_KEY, []);
     const writeUsers = (u) => localStorage.setItem(USERS_KEY, JSON.stringify(u));
-    const readSession = () => {
-      try { return JSON.parse(localStorage.getItem(SESSION_KEY) || "null"); }
-      catch { return null; }
-    };
+    const readSession = () => readJSON(SESSION_KEY, null);
     const writeSession = (s) => s ? localStorage.setItem(SESSION_KEY, JSON.stringify(s)) : localStorage.removeItem(SESSION_KEY);
-    const itemsStorageKey = () => {
+    const userSuffix = () => {
       const s = readSession();
-      if (!s || s.guest) return "smardrobe_items_guest_v1";
-      return "smardrobe_items_" + s.email.toLowerCase();
+      return !s || s.guest ? "guest_v1" : s.email.toLowerCase();
     };
-    const readItems = () => {
-      try { return JSON.parse(localStorage.getItem(itemsStorageKey()) || "[]"); }
-      catch { return []; }
-    };
-    const writeItems = (items) => localStorage.setItem(itemsStorageKey(), JSON.stringify(items));
+    const readItems = () => readJSON("smardrobe_items_" + userSuffix(), []);
+    const writeItems = (items) => localStorage.setItem("smardrobe_items_" + userSuffix(), JSON.stringify(items));
+    const readChat = () => readJSON("smardrobe_chat_" + userSuffix(), []);
+    const writeChat = (msgs) => localStorage.setItem("smardrobe_chat_" + userSuffix(), JSON.stringify(msgs));
 
     function setAuthMode(mode) {
       authMode = mode;
@@ -557,31 +634,31 @@
       document.getElementById("appView").classList.remove("hidden");
       document.getElementById("headerUser").textContent = s.guest ? "خزانتي (ضيف)" : `خزانة ${s.name}`;
       document.getElementById("accountInfo").textContent = s.guest
-        ? "أنت تستخدم التطبيق كضيف (البيانات محفوظة على هذا الجهاز)."
-        : `الحساب الحالي: ${s.name} (${s.email})`;
+        ? "الوضع الحالي: ضيف — جميع بياناتك محفوظة محلياً على هذا الجهاز فقط."
+        : `الحساب الحالي: ${s.name} (${s.email}) — تخزين محلي خاص.`;
       document.getElementById("geminiKeyInput").value = localStorage.getItem(GEMINI_KEY) || "";
       renderWardrobe();
+      renderChat();
     }
 
     document.getElementById("authSubmitBtn").addEventListener("click", () => {
       const name = document.getElementById("authName").value.trim();
       const email = document.getElementById("authEmail").value.trim().toLowerCase();
       const pass = document.getElementById("authPass").value;
-
       if (!email || !pass) return toast("أدخل البريد الإلكتروني وكلمة المرور");
       const users = readUsers();
+      const enc = btoa(unescape(encodeURIComponent(pass)));
 
       if (authMode === "register") {
         if (!name) return toast("أدخل اسمك لإنشاء الحساب");
         if (users.some((u) => u.email === email)) return toast("هذا البريد مسجل مسبقاً");
-        users.push({ name, email, pass: btoa(unescape(encodeURIComponent(pass))) });
+        users.push({ name, email, pass: enc });
         writeUsers(users);
         writeSession({ name, email, guest: false });
-        toast("تم إنشاء الحساب بنجاح");
+        toast("تم إنشاء الحساب");
         enterApp();
       } else {
-        const encoded = btoa(unescape(encodeURIComponent(pass)));
-        const found = users.find((u) => u.email === email && u.pass === encoded);
+        const found = users.find((u) => u.email === email && u.pass === enc);
         if (!found) return toast("البريد أو كلمة المرور غير صحيحة");
         writeSession({ name: found.name, email: found.email, guest: false });
         toast(`مرحباً ${found.name}`);
@@ -614,29 +691,26 @@
       });
     });
 
-    // Wardrobe Render & Filters
     const escapeHtml = (s) => String(s || "").replace(/[&<>"']/g, (m) => ({
       "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     }[m]));
 
+    // Wardrobe Render
     function renderWardrobe() {
       const q = document.getElementById("searchInput").value.trim().toLowerCase();
       const cat = document.getElementById("filterCategory").value;
-      const all = readItems();
-      const list = all.filter((i) => {
-        const matchCat = !cat || i.category === cat;
-        const matchQ = !q || i.name.toLowerCase().includes(q) || (i.color || "").toLowerCase().includes(q);
-        return matchCat && matchQ;
+      const list = readItems().filter((i) => {
+        const mc = !cat || i.category === cat;
+        const mq = !q || i.name.toLowerCase().includes(q) || (i.color || "").toLowerCase().includes(q);
+        return mc && mq;
       });
       document.getElementById("countBadge").textContent = `${list.length} قطعة`;
       const grid = document.getElementById("wardrobeGrid");
       grid.innerHTML = "";
-
       if (!list.length) {
-        grid.innerHTML = '<div class="empty">لا توجد قطع مطابقة. اضغط «إضافة» من الشريط السفلي.</div>';
+        grid.innerHTML = '<div class="empty">لا توجد قطع بعد. اضغط «إضافة» بالأسفل لإدخال أول قطعة.</div>';
         return;
       }
-
       list.forEach((item) => {
         const card = document.createElement("div");
         card.className = "item";
@@ -656,35 +730,47 @@
         grid.appendChild(card);
       });
     }
-
     document.getElementById("filterCategory").addEventListener("change", renderWardrobe);
     document.getElementById("searchInput").addEventListener("input", renderWardrobe);
 
-    // Add Item
+    // Photo Picker (Gallery & Camera)
+    let pendingPhoto = "";
+    function handlePhotoSelect(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingPhoto = reader.result;
+        document.getElementById("photoPreviewImg").src = pendingPhoto;
+        document.getElementById("photoPreviewWrap").classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    }
+    document.getElementById("itemPhotoFile").addEventListener("change", (e) => handlePhotoSelect(e.target.files[0]));
+    document.getElementById("itemPhotoCamera").addEventListener("change", (e) => handlePhotoSelect(e.target.files[0]));
+    document.getElementById("removePreviewBtn").addEventListener("click", () => {
+      pendingPhoto = "";
+      document.getElementById("itemPhotoFile").value = "";
+      document.getElementById("itemPhotoCamera").value = "";
+      document.getElementById("photoPreviewWrap").classList.add("hidden");
+    });
+
     document.getElementById("saveItemBtn").addEventListener("click", () => {
       const name = document.getElementById("itemName").value.trim();
       const category = document.getElementById("itemCategory").value;
       const color = document.getElementById("itemColor").value.trim();
-      const file = document.getElementById("itemPhoto").files[0];
-
       if (!name) return toast("اكتب اسم القطعة أولاً");
 
-      const save = (photo) => {
-        const items = readItems();
-        items.unshift({ id: Date.now().toString(), name, category, color, photo });
-        writeItems(items);
-        document.getElementById("itemName").value = "";
-        document.getElementById("itemColor").value = "";
-        document.getElementById("itemPhoto").value = "";
-        toast("تم حفظ القطعة");
-        renderWardrobe();
-      };
-
-      if (file) {
-        const r = new FileReader();
-        r.onload = () => save(r.result);
-        r.readAsDataURL(file);
-      } else save("");
+      const items = readItems();
+      items.unshift({ id: Date.now().toString(), name, category, color, photo: pendingPhoto });
+      writeItems(items);
+      document.getElementById("itemName").value = "";
+      document.getElementById("itemColor").value = "";
+      pendingPhoto = "";
+      document.getElementById("itemPhotoFile").value = "";
+      document.getElementById("itemPhotoCamera").value = "";
+      document.getElementById("photoPreviewWrap").classList.add("hidden");
+      toast("تم حفظ القطعة");
+      renderWardrobe();
     });
 
     // Quick Outfit
@@ -700,34 +786,105 @@
       box.textContent = "تنسيق مقترح: " + pick.map((p) => p.name).join(" + ");
     });
 
-    // Gemini Analysis
-    document.getElementById("analyzeMissingBtn").addEventListener("click", async () => {
-      const key = (localStorage.getItem(GEMINI_KEY) || "").trim();
-      const occasion = document.getElementById("occasionInput").value.trim();
-      const box = document.getElementById("missingResult");
-      box.classList.remove("hidden");
-      if (!key) {
-        box.textContent = "احفظ مفتاح Gemini API أولاً من تبويب «الحساب».";
+    // AI Advisor Chat + Google Search Grounding
+    const chatBox = document.getElementById("chatBox");
+    function renderChat() {
+      const msgs = readChat();
+      chatBox.innerHTML = "";
+      if (!msgs.length) {
+        chatBox.innerHTML = '<div class="empty" style="padding:24px 12px;">اسألني عن أي تنسيق، أو اطلب مني البحث في الإنترنت عن قطع تناسب ملابسك.</div>';
         return;
       }
-      box.textContent = "جارٍ التحليل...";
-      const summary = readItems().map((i) => `${i.name} (${i.category}, ${i.color})`).join("، ");
+      msgs.forEach((m) => {
+        const div = document.createElement("div");
+        div.className = "msg " + (m.role === "user" ? "user" : "ai");
+        div.textContent = m.text;
+        if (m.sources && m.sources.length) {
+          const sDiv = document.createElement("div");
+          sDiv.className = "sources";
+          m.sources.forEach((src) => {
+            const a = document.createElement("a");
+            a.href = src.uri;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = src.title || "مصدر";
+            sDiv.appendChild(a);
+          });
+          div.appendChild(sDiv);
+        }
+        chatBox.appendChild(div);
+      });
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function sendAdvisorMessage(textOverride) {
+      const input = document.getElementById("chatInput");
+      const text = (textOverride !== undefined ? textOverride : input.value).trim();
+      if (!text) return;
+      const key = (localStorage.getItem(GEMINI_KEY) || "").trim();
+      if (!key) return toast("احفظ مفتاح Gemini API أولاً من تبويب «الحساب»");
+
+      const msgs = readChat();
+      msgs.push({ role: "user", text });
+      writeChat(msgs);
+      if (textOverride === undefined) input.value = "";
+      renderChat();
+
+      const useSearch = document.getElementById("webSearchToggle").checked;
+      const wardrobeSummary = readItems().map((i) => `${i.name} (${i.category}${i.color ? " - " + i.color : ""})`).join("، ");
+      const systemText = `أنت مستشار أناقة رجالي عربي عملي وودود. تساعد المستخدم على تنسيق ملابسه واكتشاف النواقص. خزانة المستخدم الحالية: ${wardrobeSummary || "فارغة بعد"}. أجب بالعربية الفصيحة السلسة وباختصار منظم.`;
+
+      const contents = msgs.slice(-10).map((m) => ({
+        role: m.role === "user" ? "user" : "model",
+        parts: [{ text: m.text }]
+      }));
+
+      const loadingMsgs = [...msgs, { role: "model", text: useSearch ? "جارٍ البحث والتفكير..." : "جارٍ التفكير..." }];
+      writeChat(loadingMsgs);
+      renderChat();
+
       try {
-        const r = await fetch(
+        const payload = {
+          systemInstruction: { parts: [{ text: systemText }] },
+          contents
+        };
+        if (useSearch) payload.tools = [{ google_search: {} }];
+
+        const res = await fetch(
           `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`,
           {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: `خزانتي: ${summary || "فارغة"}. المناسبة: ${occasion || "يومية"}. اقترح تنسيقاً مناسباً وأهم القطع الناقصة بالعربية باختصار.` }] }]
-            })
+            body: JSON.stringify(payload)
           }
         );
-        const data = await r.json();
-        box.textContent = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.error?.message || "تعذر قراءة الرد.";
-      } catch (e) {
-        box.textContent = "خطأ في الاتصال: " + e.message;
+        const data = await res.json();
+        const cand = data?.candidates?.[0];
+        const reply = cand?.content?.parts?.map((p) => p.text).filter(Boolean).join("\n")
+          || data?.error?.message
+          || "تعذر الحصول على رد.";
+        const chunks = cand?.groundingMetadata?.groundingChunks || [];
+        const sources = chunks
+          .map((c) => c.web ? { title: c.web.title, uri: c.web.uri } : null)
+          .filter((x) => x && x.uri)
+          .slice(0, 4);
+
+        msgs.push({ role: "model", text: reply, sources });
+      } catch (err) {
+        msgs.push({ role: "model", text: "خطأ في الاتصال: " + err.message });
       }
+      writeChat(msgs);
+      renderChat();
+    }
+
+    document.getElementById("sendChatBtn").addEventListener("click", () => sendAdvisorMessage());
+    document.querySelectorAll(".chip").forEach((c) => {
+      c.addEventListener("click", () => sendAdvisorMessage(c.dataset.q));
+    });
+    document.getElementById("clearChatBtn").addEventListener("click", () => {
+      writeChat([]);
+      renderChat();
+      toast("تم مسح المحادثة");
     });
 
     // Keys & Backup
@@ -735,18 +892,14 @@
       localStorage.setItem(GEMINI_KEY, document.getElementById("geminiKeyInput").value.trim());
       toast("تم حفظ المفتاح محلياً");
     });
-
     document.getElementById("exportBtn").addEventListener("click", () => {
       const blob = new Blob([JSON.stringify(readItems(), null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = url;
-      a.download = "smardrobe-backup.json";
-      a.click();
+      a.href = url; a.download = "smardrobe-backup.json"; a.click();
       URL.revokeObjectURL(url);
       toast("تم تصدير النسخة");
     });
-
     document.getElementById("importFile").addEventListener("change", (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -759,9 +912,7 @@
             renderWardrobe();
             toast("تم استيراد النسخة بنجاح");
           }
-        } catch {
-          toast("ملف JSON غير صالح");
-        }
+        } catch { toast("ملف JSON غير صالح"); }
       };
       r.readAsText(file);
     });
