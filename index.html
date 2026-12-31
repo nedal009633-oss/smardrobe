@@ -121,15 +121,8 @@
       line-height: 1.6;
       margin-bottom: 16px;
     }
-    .welcome-actions {
-      display: grid;
-      gap: 8px;
-    }
-    .welcome-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
+    .welcome-actions { display: grid; gap: 8px; }
+    .welcome-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .welcome-foot {
       margin-top: 14px;
       display: flex;
@@ -376,11 +369,7 @@
     }
 
     /* Dedicated AI Advisor Panel */
-    .advisor-shell {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
+    .advisor-shell { display: flex; flex-direction: column; gap: 12px; }
     .advisor-head {
       display: flex; align-items: center; justify-content: space-between;
       gap: 8px; flex-wrap: wrap;
@@ -408,9 +397,7 @@
       padding: 6px 10px;
       cursor: pointer;
     }
-    .chips {
-      display: flex; flex-wrap: wrap; gap: 6px;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
       font-size: 0.8rem; padding: 6px 10px;
       border-radius: 999px;
@@ -444,6 +431,14 @@
       border: 1px solid var(--line);
       border-bottom-left-radius: 4px;
     }
+    .msg img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 10px;
+      margin-top: 8px;
+      display: block;
+      border: 1px solid var(--line);
+    }
     .sources {
       margin-top: 8px;
       padding-top: 8px;
@@ -460,7 +455,7 @@
     }
     .chat-input-row {
       display: grid;
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr auto auto;
       gap: 8px;
       align-items: end;
     }
@@ -508,7 +503,7 @@
       </div>
 
       <h1 id="welcomeGreeting" class="welcome-title">أهلاً بك في خزانتك</h1>
-      <p class="welcome-sub">مساحة خاصة لحفظ ملابسك محلياً على جهازك، مع مستشار ذكي يقترح التنسيقات ويكشف النواقص.</p>
+      <p class="welcome-sub">مساحة خاصة لحفظ ملابسك محلياً على جهازك، مع مستشار ذكي يقترح التنسيقات، يكشف النواقص، ويتخيل الطلّة بصرياً.</p>
 
       <div class="stats-grid">
         <div class="stat-box">
@@ -621,7 +616,7 @@
       <!-- Add Item Tab -->
       <section id="tab-add" class="card hidden">
         <h2>إضافة قطعة جديدة</h2>
-        <p class="sub">اختر صورة من الملفات أو التقطها بالكاميرا مباشرة. تُحفظ محلياً في جهازك فقط.</p>
+        <p class="sub">حدّد القطعة داخل الإطار لتقليل الكنبة والخلفية، ويتم ضغط الصورة تلقائياً قبل الحفظ المحلي.</p>
         <div class="field">
           <label for="itemName">اسم القطعة</label>
           <input id="itemName" placeholder="مثال: بليزر رمادي غامق" />
@@ -655,6 +650,23 @@
           </label>
         </div>
 
+        <div style="display:flex; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+          <button id="openLiveCamBtn" type="button">🎯 كاميرا بإطار تحديد</button>
+          <button id="removeBgBtn" type="button">✂️ عزل الخلفية (تجريبي)</button>
+        </div>
+
+        <div id="cameraModal" class="advisor-pane hidden" style="margin-bottom:12px;">
+          <div class="advisor-pane-title">تحديد القطعة داخل الإطار (لتقليل الكنبة والخلفية)</div>
+          <div style="position:relative; border-radius:12px; overflow:hidden; background:#000;">
+            <video id="camVideo" playsinline autoplay muted style="width:100%; max-height:280px; object-fit:cover; display:block;"></video>
+            <div style="position:absolute; inset:10% 12%; border:2px dashed var(--accent); border-radius:14px; box-shadow:0 0 0 9999px rgba(0,0,0,0.42); pointer-events:none;"></div>
+          </div>
+          <div class="photo-actions" style="margin-top:10px; margin-bottom:0;">
+            <button id="captureFramedBtn" class="primary" type="button">التقاط داخل الإطار</button>
+            <button id="closeCamBtn" class="ghost" type="button">إغلاق الكاميرا</button>
+          </div>
+        </div>
+
         <div id="photoPreviewWrap" class="preview-wrap hidden">
           <img id="photoPreviewImg" alt="معاينة الصورة" />
           <button id="removePreviewBtn" class="preview-remove" type="button">إزالة الصورة</button>
@@ -668,11 +680,11 @@
         <div class="advisor-head">
           <div>
             <h2 style="margin:0;">خانة المستشار الذكي</h2>
-            <span class="item-meta">نموذج gemini-3.5-flash-lite · يحاورك بناءً على خزانتك.</span>
+            <span class="item-meta">نموذج gemini-3.5-flash-lite · يحاورك ويتخيل التنسيقات بصرياً.</span>
           </div>
           <div style="display:flex; gap:6px; align-items:center;">
             <label class="toggle-pill" title="تفعيل البحث عبر Google Search">
-              <input id="webSearchToggle" type="checkbox" checked style="width:auto; margin:0;" />
+              <input id="webSearchToggle" type="checkbox" style="width:auto; margin:0;" />
               بحث الإنترنت
             </label>
             <button id="clearChatBtn" class="danger" type="button">مسح</button>
@@ -694,10 +706,16 @@
         </div>
 
         <div class="advisor-pane">
-          <div class="advisor-pane-title">خانة كتابة الرسالة</div>
+          <div class="advisor-pane-title">معرض التنسيقات المولّدة (منفصل عن الخزانة)</div>
+          <div id="looksGallery" class="grid"></div>
+        </div>
+
+        <div class="advisor-pane">
+          <div class="advisor-pane-title">خانة كتابة الرسالة أو وصف التنسيق</div>
           <div class="chat-input-row">
-            <textarea id="chatInput" rows="2" placeholder="اسأل المستشار عن أي تنسيق أو قطعة..."></textarea>
+            <textarea id="chatInput" rows="2" placeholder="اسأل المستشار أو صف التنسيق لتوليد صورة..."></textarea>
             <button id="sendChatBtn" class="primary" style="height:54px;">إرسال</button>
+            <button id="genOutfitImgBtn" type="button" style="height:54px;" title="تخيل القطع معاً وتوليد صورة">🖼 صورة</button>
           </div>
         </div>
       </section>
@@ -738,6 +756,7 @@
     const GEMINI_KEY = "smardrobe_gemini_key_v1";
     const SKIP_WELCOME_KEY = "smardrobe_skip_welcome_v1";
     const ADVISOR_MODEL = "gemini-3.5-flash-lite";
+    const IMAGE_MODEL = "gemini-2.5-flash-image";
 
     const toastEl = document.getElementById("toast");
     let toastTimer = null;
@@ -780,15 +799,38 @@
       return !s || s.guest ? "guest_v1" : s.email.toLowerCase();
     };
     const readItems = () => readJSON("smardrobe_items_" + userSuffix(), []);
-    const writeItems = (items) => localStorage.setItem("smardrobe_items_" + userSuffix(), JSON.stringify(items));
+    const writeItems = (items) => {
+      try {
+        localStorage.setItem("smardrobe_items_" + userSuffix(), JSON.stringify(items));
+      } catch {
+        toast("مساحة التخزين المحلية ممتلئة؛ احذف بعض القطع أو صدّر نسخة JSON");
+      }
+    };
     const readChat = () => readJSON("smardrobe_chat_" + userSuffix(), []);
-    const writeChat = (msgs) => localStorage.setItem("smardrobe_chat_" + userSuffix(), JSON.stringify(msgs));
+    const writeChat = (msgs) => {
+      try {
+        localStorage.setItem("smardrobe_chat_" + userSuffix(), JSON.stringify(msgs));
+      } catch {
+        const trimmed = msgs.map((m, idx) => (idx < msgs.length - 2 && m.image ? { ...m, image: undefined, text: m.text + "\n(تمت إزالة الصورة القديمة لتوفير المساحة)" } : m));
+        try { localStorage.setItem("smardrobe_chat_" + userSuffix(), JSON.stringify(trimmed)); } catch {}
+      }
+    };
+    const readLooks = () => readJSON("smardrobe_looks_" + userSuffix(), []);
+    const writeLooks = (looks) => {
+      try {
+        localStorage.setItem("smardrobe_looks_" + userSuffix(), JSON.stringify(looks));
+      } catch {
+        const trimmed = looks.slice(0, Math.max(1, looks.length - 1));
+        try { localStorage.setItem("smardrobe_looks_" + userSuffix(), JSON.stringify(trimmed)); } catch {}
+      }
+    };
 
     function setTab(tab) {
       document.querySelectorAll(".nav-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
       document.querySelectorAll("main > section").forEach((sec) => {
         sec.classList.toggle("hidden", sec.id !== "tab-" + tab);
       });
+      if (tab !== "add") stopLiveCam();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -813,10 +855,10 @@
       keyEl.className = "stat-num" + (hasKey ? " status-ok" : "");
 
       const tip = !items.length
-        ? "نصيحة ذكية: ابدأ بإضافة 3 قطع أساسية (بليزر، قميص، وحذاء) ليفعل المستشار اقتراحات التنسيق."
+        ? "نصيحة ذكية: ابدأ بإضافة 3 قطع أساسية (بليزر، قميص، وحذاء) ليفعل المستشار اقتراحات التنسيق وتخيّل الصور."
         : !hasKey
-          ? "نصيحة ذكية: خزانتك جاهزة؛ أضف مفتاح Gemini API من تبويب «الحساب» لتفعيل المستشار والبحث."
-          : `نصيحة ذكية: لديك ${items.length} قطعة محفوظة — جرّب «المستشار» لاقتراح تنسيق مناسب ليومك.`;
+          ? "نصيحة ذكية: خزانتك جاهزة؛ أضف مفتاح Gemini API من تبويب «الحساب» لتفعيل المستشار وتوليد الصور."
+          : `نصيحة ذكية: لديك ${items.length} قطعة محفوظة — جرّب «المستشار» لاقتراح تنسيق أو توليد صورة له.`;
       document.getElementById("smartTip").textContent = tip;
       document.getElementById("skipWelcomeCheck").checked = skip;
 
@@ -865,6 +907,7 @@
       setTab(initialTab);
       renderWardrobe();
       renderChat();
+      renderLooksGallery();
     }
 
     document.getElementById("authSubmitBtn").addEventListener("click", () => {
@@ -899,12 +942,12 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
+      stopLiveCam();
       writeSession(null);
       toast("تم تسجيل الخروج");
       enterApp();
     });
 
-    // Tabs
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => setTab(btn.dataset.tab));
     });
@@ -953,15 +996,37 @@
     document.getElementById("filterCategory").addEventListener("change", renderWardrobe);
     document.getElementById("searchInput").addEventListener("input", renderWardrobe);
 
-    // Photo Picker (Gallery & Camera)
+    // Image Compression + Framing + Background Removal
     let pendingPhoto = "";
-    function handlePhotoSelect(file) {
+    function compressDataUrl(dataUrl, maxSide = 800, quality = 0.72) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          let { width: w, height: h } = img;
+          if (w > maxSide || h > maxSide) {
+            if (w >= h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+            else { w = Math.round((w * maxSide) / h); h = maxSide; }
+          }
+          const canvas = document.createElement("canvas");
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.onerror = () => resolve(dataUrl);
+        img.src = dataUrl;
+      });
+    }
+
+    async function handlePhotoSelect(file) {
       if (!file) return;
       const reader = new FileReader();
-      reader.onload = () => {
-        pendingPhoto = reader.result;
+      reader.onload = async () => {
+        pendingPhoto = await compressDataUrl(reader.result, 800, 0.72);
         document.getElementById("photoPreviewImg").src = pendingPhoto;
         document.getElementById("photoPreviewWrap").classList.remove("hidden");
+        toast("تم ضغط الصورة تلقائياً");
       };
       reader.readAsDataURL(file);
     }
@@ -972,6 +1037,84 @@
       document.getElementById("itemPhotoFile").value = "";
       document.getElementById("itemPhotoCamera").value = "";
       document.getElementById("photoPreviewWrap").classList.add("hidden");
+    });
+
+    // Live Camera with Garment Framing Crop
+    let camStream = null;
+    const camModal = document.getElementById("cameraModal");
+    const camVideo = document.getElementById("camVideo");
+
+    async function stopLiveCam() {
+      if (camStream) {
+        camStream.getTracks().forEach((t) => t.stop());
+        camStream = null;
+      }
+      camModal.classList.add("hidden");
+    }
+
+    document.getElementById("openLiveCamBtn").addEventListener("click", async () => {
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: { ideal: "environment" } },
+          audio: false
+        });
+        camVideo.srcObject = camStream;
+        camModal.classList.remove("hidden");
+      } catch {
+        toast("تعذر فتح الكاميرا المباشرة؛ استخدم «فتح الكاميرا» العادي");
+      }
+    });
+    document.getElementById("closeCamBtn").addEventListener("click", stopLiveCam);
+
+    document.getElementById("captureFramedBtn").addEventListener("click", async () => {
+      const vw = camVideo.videoWidth;
+      const vh = camVideo.videoHeight;
+      if (!vw || !vh) return;
+      const sx = Math.round(vw * 0.12);
+      const sy = Math.round(vh * 0.10);
+      const sw = Math.round(vw * 0.76);
+      const sh = Math.round(vh * 0.80);
+      const cropCanvas = document.createElement("canvas");
+      cropCanvas.width = sw;
+      cropCanvas.height = sh;
+      cropCanvas.getContext("2d").drawImage(camVideo, sx, sy, sw, sh, 0, 0, sw, sh);
+      pendingPhoto = await compressDataUrl(cropCanvas.toDataURL("image/jpeg", 0.9), 800, 0.72);
+      document.getElementById("photoPreviewImg").src = pendingPhoto;
+      document.getElementById("photoPreviewWrap").classList.remove("hidden");
+      await stopLiveCam();
+      toast("تم التقاط القطعة داخل الإطار وضغطها");
+    });
+
+    // Local Background Removal Fallback
+    document.getElementById("removeBgBtn").addEventListener("click", async () => {
+      if (!pendingPhoto) return toast("اختر أو التقط صورة أولاً");
+      toast("جارٍ محاولة عزل الخلفية...");
+      try {
+        const mod = await import("https://esm.sh/@imgly/background-removal@1.5.5");
+        const blob = await mod.removeBackground(pendingPhoto);
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const c = document.createElement("canvas");
+            const maxSide = 800;
+            const ratio = Math.min(1, maxSide / Math.max(img.width, img.height));
+            c.width = Math.round(img.width * ratio);
+            c.height = Math.round(img.height * ratio);
+            const ctx = c.getContext("2d");
+            ctx.fillStyle = "#151923";
+            ctx.fillRect(0, 0, c.width, c.height);
+            ctx.drawImage(img, 0, 0, c.width, c.height);
+            pendingPhoto = c.toDataURL("image/jpeg", 0.75);
+            document.getElementById("photoPreviewImg").src = pendingPhoto;
+            toast("تم عزل الخلفية وضغط الصورة");
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(blob);
+      } catch {
+        toast("عزل الخلفية غير متاح حالياً؛ استخدم الإطار لتقريب القطعة");
+      }
     });
 
     document.getElementById("saveItemBtn").addEventListener("click", () => {
@@ -1006,19 +1149,55 @@
       box.textContent = "تنسيق مقترح: " + pick.map((p) => p.name).join(" + ");
     });
 
-    // AI Advisor Chat + Google Search Grounding (gemini-3.5-flash-lite)
+    // Separate Gallery for Generated Outfits
+    function renderLooksGallery() {
+      const looks = readLooks();
+      const gallery = document.getElementById("looksGallery");
+      gallery.innerHTML = "";
+      if (!looks.length) {
+        gallery.innerHTML = '<div class="empty" style="padding:18px 12px;">لا توجد صور تنسيقات مولّدة بعد.</div>';
+        return;
+      }
+      looks.forEach((look) => {
+        const card = document.createElement("div");
+        card.className = "item";
+        card.innerHTML = `
+          <img src="${look.image}" alt="${escapeHtml(look.prompt || "تنسيق مولّد")}" />
+          <div class="item-body">
+            <div class="item-meta">${escapeHtml(look.prompt || "تنسيق مولّد")}</div>
+            <div class="item-actions">
+              <button class="danger" type="button">حذف الصورة</button>
+            </div>
+          </div>
+        `;
+        card.querySelector(".danger").addEventListener("click", () => {
+          writeLooks(readLooks().filter((x) => x.id !== look.id));
+          toast("تم حذف الصورة المولّدة");
+          renderLooksGallery();
+        });
+        gallery.appendChild(card);
+      });
+    }
+
+    // AI Advisor Chat + Image Imagination
     const chatBox = document.getElementById("chatBox");
     function renderChat() {
       const msgs = readChat();
       chatBox.innerHTML = "";
       if (!msgs.length) {
-        chatBox.innerHTML = '<div class="empty" style="padding:24px 12px;">اسألني عن أي تنسيق، أو اطلب مني البحث في الإنترنت عن قطع تناسب ملابسك.</div>';
+        chatBox.innerHTML = '<div class="empty" style="padding:24px 12px;">اسألني عن أي تنسيق، أو اكتب وصفاً واضغط «🖼 صورة» لتخيّل القطع معاً.</div>';
         return;
       }
       msgs.forEach((m) => {
         const div = document.createElement("div");
         div.className = "msg " + (m.role === "user" ? "user" : "ai");
         div.textContent = m.text;
+        if (m.image) {
+          const img = document.createElement("img");
+          img.src = m.image;
+          img.alt = "تنسيق مقترح";
+          div.appendChild(img);
+        }
         if (m.sources && m.sources.length) {
           const sDiv = document.createElement("div");
           sDiv.className = "sources";
@@ -1086,6 +1265,79 @@
       return { reply, sources };
     }
 
+    function buildOutfitPrompt(userDescription) {
+      const items = readItems().slice(0, 8);
+      const closet = items
+        .map((i) => `${i.name} (${i.category}${i.color ? ", " + i.color : ""})`)
+        .join("; ");
+      const base = userDescription
+        ? `Menswear outfit flat-lay photography based on description: ${userDescription}.`
+        : "Cohesive menswear outfit flat-lay photography combining pieces harmoniously.";
+      return `${base} Wardrobe context: ${closet || "tailored blazer, button-down shirt, trousers, leather shoes"}. Clean overhead studio lighting on a dark stone surface, realistic fabrics, no text or watermarks.`;
+    }
+
+    async function generateOutfitImage() {
+      const key = (localStorage.getItem(GEMINI_KEY) || "").trim();
+      if (!key) return toast("احفظ مفتاح Gemini API أولاً من تبويب «الحساب»");
+
+      const input = document.getElementById("chatInput");
+      const desc = input.value.trim();
+      const prompt = buildOutfitPrompt(desc);
+
+      const msgs = readChat();
+      msgs.push({ role: "user", text: desc ? `تخيّل وصوّر هذا التنسيق: ${desc}` : "تخيّل تنسيقاً من خزانتي وأنشئ له صورة." });
+      msgs.push({ role: "model", text: "جارٍ تخيّل التنسيق وإنشاء الصورة..." });
+      writeChat(msgs);
+      input.value = "";
+      renderChat();
+
+      try {
+        const res = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${IMAGE_MODEL}:generateContent?key=${encodeURIComponent(key)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseModalities: ["IMAGE", "TEXT"] }
+            })
+          }
+        );
+        const data = await res.json();
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const imgPart = parts.find((p) => p.inlineData?.data);
+        const textPart = parts.map((p) => p.text).filter(Boolean).join("\n");
+
+        msgs.pop();
+        if (imgPart) {
+          const mime = imgPart.inlineData.mimeType || "image/png";
+          const dataUrl = `data:${mime};base64,${imgPart.inlineData.data}`;
+          const compressedLook = await compressDataUrl(dataUrl, 800, 0.72);
+          const looks = readLooks();
+          looks.unshift({ id: Date.now().toString(), image: compressedLook, prompt: desc || "تنسيق من الخزانة" });
+          writeLooks(looks.slice(0, 12));
+          renderLooksGallery();
+
+          msgs.push({
+            role: "model",
+            text: (textPart || "إليك تصوّر التنسيق المقترح:") + " (تم حفظها في المعرض المنفصل عن الخزانة)",
+            image: compressedLook
+          });
+        } else {
+          msgs.push({
+            role: "model",
+            text: (data?.error?.message || "تعذر إنشاء الصورة من هذا المفتاح أو الحصة.") + `\n\nوصف جاهز للنسخ:\n${prompt}`
+          });
+        }
+      } catch (err) {
+        msgs.pop();
+        msgs.push({ role: "model", text: "خطأ أثناء إنشاء الصورة: " + err.message });
+      }
+
+      writeChat(msgs);
+      renderChat();
+    }
+
     async function sendAdvisorMessage(textOverride) {
       const input = document.getElementById("chatInput");
       const text = (textOverride !== undefined ? textOverride : input.value).trim();
@@ -1100,15 +1352,15 @@
       renderChat();
 
       const useSearch = document.getElementById("webSearchToggle").checked;
-      const wardrobeSummary = readItems().map((i) => `${i.name} (${i.category}${i.color ? " - " + i.color : ""})`).join("، ");
-      const systemText = `أنت مستشار أناقة رجالي عربي عملي وودود. تساعد المستخدم على تنسيق ملابسه واكتشاف النواقص. خزانة المستخدم الحالية: ${wardrobeSummary || "فارغة بعد"}. أجب بالعربية الفصيحة السلسة وباختصار منظم.`;
+      const wardrobeSummary = readItems().slice(0, 20).map((i) => `${i.name} (${i.category}${i.color ? " - " + i.color : ""})`).join("، ");
+      const systemText = `مستشار أناقة رجالي عربي مختصر. خزانتي: ${wardrobeSummary || "فارغة"}. أجب بإيجاز.`;
 
-      const contents = msgs.slice(-10).map((m) => ({
+      const contents = msgs.slice(-3).map((m) => ({
         role: m.role === "user" ? "user" : "model",
         parts: [{ text: m.text }]
       }));
 
-      const loadingMsgs = [...msgs, { role: "model", text: useSearch ? "جارٍ البحث والتفكير..." : "جارٍ التفكير..." }];
+      const loadingMsgs = [...msgs, { role: "model", text: useSearch ? "جارٍ البحث..." : "جارٍ الرد..." }];
       writeChat(loadingMsgs);
       renderChat();
 
@@ -1123,6 +1375,7 @@
     }
 
     document.getElementById("sendChatBtn").addEventListener("click", () => sendAdvisorMessage());
+    document.getElementById("genOutfitImgBtn").addEventListener("click", generateOutfitImage);
     document.querySelectorAll(".chip").forEach((c) => {
       c.addEventListener("click", () => sendAdvisorMessage(c.dataset.q));
     });
